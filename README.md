@@ -11,6 +11,14 @@ Ce dépôt est aussi un **exemple complet de fabrication avec [Foyer](https://gi
 un cadre où un agent IA construit le logiciel et où un humain garde chaque décision. La seconde moitié
 de ce README raconte ce que cette fabrication a appris.
 
+> **Une expérience, menée volontairement en mode un peu « YOLO ».** Le mandat donné à l'agent était
+> de dérouler le parcours jusqu'au bout, sans attendre : il a tranché lui-même ce qui relève des
+> standards et du réglementaire (sur recherche, source citée), l'humain n'intervenant qu'aux points
+> d'arrêt. Le code n'a donc pas été relu ligne à ligne pendant sa fabrication. **C'est le but** :
+> l'expérience consiste maintenant à **décortiquer ce code pour objectiver** ce qu'un tel mode produit,
+> à partir de ce que les gates prouvent, de ce qu'ils ne prouvent pas, et de ce qu'une lecture humaine
+> y trouve. Lisez-le dans cet esprit : comme une pièce à examiner, pas comme une référence.
+
 ## Ce que fait le service
 
 - clients, devis, acceptation d'un devis par lien, factures, factures d'acompte, avoirs, paiements ;
@@ -117,6 +125,14 @@ connexions se fermaient trop tôt), corrigés avant la livraison.
 - **Le réglementaire attend un comptable** et des réponses de l'administration (homologation du
   logiciel, conservation des données). C'est la condition de l'ouverture à de vraies données.
 - **La suite complète est lente à froid** : environ 1 h 30 sur un portable, quelques minutes ensuite.
+
+### La suite : décortiquer
+
+Six jours de fabrication rapide laissent une question ouverte, que les gates verts ne suffisent pas
+à fermer : **que vaut ce code ?** L'étape suivante de l'expérience est de le démonter pour objectiver
+la réponse : relire les couches, confronter chaque garantie annoncée au code qui la porte, chercher
+ce que les tests ne couvrent pas, et mesurer l'écart entre « les gates sont verts » et « c'est
+correct ». Les constats viendront s'ajouter ici.
 
 ---
 
