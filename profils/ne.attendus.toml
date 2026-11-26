@@ -1,0 +1,297 @@
+# Valeurs attendues du profil du Niger (S0.16 ; ADR-016, point 8, contrôle par le comportement).
+# La suite commune (coeur-adaptateurs/tests/suite_commune.rs) les joue SANS UNE LIGNE CHANGÉE, comme
+# celles de la fixture France. Ce ne sont pas des valeurs du profil : l'exemple officiel est sourcé
+# (ADR-016, point 10, P2 : « jeu d'essai du profil ») ; les autres cas sont construits sur les
+# valeurs du profil et la chaîne du socle, et ne valent que comme tests (aucune source fiscale).
+# Montants en unités mineures (le franc CFA n'a pas de décimale : lu du profil, P1).
+
+[attendus]
+profil = "NE"
+revision = 5
+
+[[cas]]
+nom = "exemple officiel de la circulaire n° 0001 de 2022 : ligne scindée, 500 × 83 puis 64 × 1"
+provenance = "exemple_officiel"
+source = "compl. 2.1 (exemple de la circulaire n° 0001, II)"
+confiance = "etabli"
+nature_source = "texte_anterieur"
+texte_du = "2022-01-07"
+date = "2026-11-19"
+regime = "reel_normal"
+declarations = []
+qualites = []
+identifiants_client = ["nif"]
+lignes = [
+  { prix = 500, quantite = "83", traitement = "normal" },
+  { prix = 64, quantite = "1", traitement = "normal" },
+]
+attendu_nets = [41500, 64]
+attendu_total_hors_taxe = 41564
+attendu_taxes = [{ traitement = "normal", base = 41564, taxe = 7897 }]
+attendu_total_toutes_taxes = 49461
+attendu_ajoutes = []
+attendu_total_du = 49461
+attendu_retenues = []
+attendu_net_a_payer = "absent"
+attendu_arrondi_especes = 0
+attendu_arrondi = { niveau = "profil", unite = "profil", base_taxe = "profil", mode = "defaut_du_socle" }
+
+[[cas]]
+nom = "deux taux réduits sur un même document"
+provenance = "cas_construit"
+decide_par = "S0.16 (valeurs du profil, chaîne du socle)"
+date = "2026-11-19"
+regime = "reel_simplifie"
+declarations = []
+qualites = []
+identifiants_client = []
+lignes = [
+  { prix = 1235, quantite = "3", traitement = "reduit_10" },
+  { prix = 999, quantite = "1.5", traitement = "reduit_5" },
+]
+attendu_nets = [3705, 1499]
+attendu_total_hors_taxe = 5204
+attendu_taxes = [{ traitement = "reduit_10", base = 3705, taxe = 371 }, { traitement = "reduit_5", base = 1499, taxe = 75 }]
+attendu_total_toutes_taxes = 5650
+attendu_ajoutes = []
+attendu_total_du = 5650
+attendu_retenues = []
+attendu_net_a_payer = "absent"
+attendu_arrondi_especes = 0
+attendu_arrondi = { niveau = "profil", unite = "profil", base_taxe = "profil", mode = "defaut_du_socle" }
+
+[[cas]]
+nom = "précompte collecté par le vendeur déclaré grossiste, acheteur avec NIF (ajouté au dû)"
+provenance = "cas_construit"
+decide_par = "S0.16 (valeurs du profil, chaîne du socle)"
+date = "2026-11-19"
+regime = "reel_normal"
+declarations = ["importateur_grossiste_industriel"]
+qualites = []
+identifiants_client = ["nif"]
+lignes = [{ prix = 10000, quantite = "1", traitement = "normal", operation = "livraison_de_biens" }]
+attendu_nets = [10000]
+attendu_total_hors_taxe = 10000
+attendu_taxes = [{ traitement = "normal", base = 10000, taxe = 1900 }]
+attendu_total_toutes_taxes = 11900
+attendu_ajoutes = [{ id = "precompte_is_iba", assiette = 11900, montant = 238 }]
+attendu_total_du = 12138
+attendu_retenues = []
+attendu_net_a_payer = "absent"
+attendu_arrondi_especes = 0
+attendu_arrondi = { niveau = "profil", unite = "profil", base_taxe = "profil", mode = "defaut_du_socle" }
+
+[[cas]]
+nom = "précompte, acheteur sans NIF (autre tranche du barème)"
+provenance = "cas_construit"
+decide_par = "S0.16 (valeurs du profil, chaîne du socle)"
+date = "2026-11-19"
+regime = "reel_normal"
+declarations = ["importateur_grossiste_industriel"]
+qualites = []
+identifiants_client = []
+lignes = [{ prix = 10000, quantite = "1", traitement = "normal", operation = "livraison_de_biens" }]
+attendu_nets = [10000]
+attendu_total_hors_taxe = 10000
+attendu_taxes = [{ traitement = "normal", base = 10000, taxe = 1900 }]
+attendu_total_toutes_taxes = 11900
+attendu_ajoutes = [{ id = "precompte_is_iba", assiette = 11900, montant = 595 }]
+attendu_total_du = 12495
+attendu_retenues = []
+attendu_net_a_payer = "absent"
+attendu_arrondi_especes = 0
+attendu_arrondi = { niveau = "profil", unite = "profil", base_taxe = "profil", mode = "defaut_du_socle" }
+
+[[cas]]
+nom = "précompte : exclusion déclarée pour le document, le prélèvement visé n'est pas calculé (S4V1-E22)"
+provenance = "cas_construit"
+decide_par = "S4V1-E22 (exclusion déclarée par l'émetteur, P9 exclusions ; chaîne du socle)"
+date = "2026-11-19"
+regime = "reel_normal"
+declarations = ["importateur_grossiste_industriel"]
+qualites = []
+identifiants_client = ["nif"]
+exclusions = [{ prelevement = "precompte_is_iba", sorte = "exclusion" }]
+lignes = [{ prix = 10000, quantite = "1", traitement = "normal", operation = "livraison_de_biens" }]
+attendu_nets = [10000]
+attendu_total_hors_taxe = 10000
+attendu_taxes = [{ traitement = "normal", base = 10000, taxe = 1900 }]
+attendu_total_toutes_taxes = 11900
+attendu_ajoutes = []
+attendu_total_du = 11900
+attendu_retenues = []
+attendu_net_a_payer = "absent"
+attendu_arrondi_especes = 0
+attendu_arrondi = { niveau = "profil", unite = "profil", base_taxe = "profil", mode = "defaut_du_socle" }
+
+[[cas]]
+nom = "précompte : prestation de services, non visée par le précompte des livraisons"
+provenance = "cas_construit"
+decide_par = "S0.16 (valeurs du profil, chaîne du socle)"
+date = "2026-11-19"
+regime = "reel_normal"
+declarations = ["importateur_grossiste_industriel"]
+qualites = []
+identifiants_client = ["nif"]
+lignes = [{ prix = 10000, quantite = "1", traitement = "normal", operation = "prestation_de_services" }]
+attendu_nets = [10000]
+attendu_total_hors_taxe = 10000
+attendu_taxes = [{ traitement = "normal", base = 10000, taxe = 1900 }]
+attendu_total_toutes_taxes = 11900
+attendu_ajoutes = []
+attendu_total_du = 11900
+attendu_retenues = []
+attendu_net_a_payer = "absent"
+attendu_arrondi_especes = 0
+attendu_arrondi = { niveau = "profil", unite = "profil", base_taxe = "profil", mode = "defaut_du_socle" }
+
+[[cas]]
+nom = "retenue de la TVA par un client État ou démembrement : net à payer distinct"
+provenance = "cas_construit"
+decide_par = "S0.16 (valeurs du profil, chaîne du socle)"
+date = "2026-11-19"
+regime = "reel_normal"
+declarations = []
+qualites = ["etat_ou_demembrement"]
+identifiants_client = ["nif"]
+lignes = [{ prix = 10000, quantite = "1", traitement = "normal" }]
+attendu_nets = [10000]
+attendu_total_hors_taxe = 10000
+attendu_taxes = [{ traitement = "normal", base = 10000, taxe = 1900 }]
+attendu_total_toutes_taxes = 11900
+attendu_ajoutes = []
+attendu_total_du = 11900
+attendu_retenues = [{ id = "retenue_tva_etat", assiette = 1900, montant = 1900 }]
+attendu_net_a_payer = 10000
+attendu_arrondi_especes = 0
+attendu_arrondi = { niveau = "profil", unite = "profil", base_taxe = "profil", mode = "defaut_du_socle" }
+
+[[cas]]
+nom = "régime du forfait : le seul traitement imposé, aucune taxe"
+provenance = "cas_construit"
+decide_par = "S0.16 (valeurs du profil, chaîne du socle)"
+date = "2026-11-19"
+regime = "forfait"
+declarations = []
+qualites = []
+identifiants_client = []
+lignes = [{ prix = 2500, quantite = "2", traitement = "forfait" }]
+attendu_nets = [5000]
+attendu_total_hors_taxe = 5000
+attendu_taxes = []
+attendu_total_toutes_taxes = 5000
+attendu_ajoutes = []
+attendu_total_du = 5000
+attendu_retenues = []
+attendu_net_a_payer = "absent"
+attendu_arrondi_especes = 0
+attendu_arrondi = { niveau = "profil", unite = "profil", base_taxe = "profil", mode = "defaut_du_socle" }
+
+[[cas]]
+nom = "exonéré : base sans taxe"
+provenance = "cas_construit"
+decide_par = "S0.16 (valeurs du profil, chaîne du socle)"
+date = "2026-11-19"
+regime = "reel_normal"
+declarations = []
+qualites = []
+identifiants_client = []
+lignes = [{ prix = 7000, quantite = "1", traitement = "exonere" }]
+attendu_nets = [7000]
+attendu_total_hors_taxe = 7000
+attendu_taxes = [{ traitement = "exonere", base = 7000, taxe = 0 }]
+attendu_total_toutes_taxes = 7000
+attendu_ajoutes = []
+attendu_total_du = 7000
+attendu_retenues = []
+attendu_net_a_payer = "absent"
+attendu_arrondi_especes = 0
+attendu_arrondi = { niveau = "profil", unite = "profil", base_taxe = "profil", mode = "defaut_du_socle" }
+
+[[cas]]
+nom = "régime du forfait, client État ou démembrement : aucune taxe, donc aucune retenue, net à payer absent"
+provenance = "cas_construit"
+decide_par = "S0.16 (valeurs du profil, chaîne du socle)"
+date = "2026-11-19"
+regime = "forfait"
+declarations = []
+qualites = ["etat_ou_demembrement"]
+identifiants_client = ["nif"]
+lignes = [{ prix = 2500, quantite = "2", traitement = "forfait" }]
+attendu_nets = [5000]
+attendu_total_hors_taxe = 5000
+attendu_taxes = []
+attendu_total_toutes_taxes = 5000
+attendu_ajoutes = []
+attendu_total_du = 5000
+attendu_retenues = []
+attendu_net_a_payer = "absent"
+attendu_arrondi_especes = 0
+attendu_arrondi = { niveau = "profil", unite = "profil", base_taxe = "profil", mode = "defaut_du_socle" }
+
+[[cas]]
+nom = "exonéré, client État ou démembrement : taxe nulle, aucune retenue, net à payer absent"
+provenance = "cas_construit"
+decide_par = "S0.16 (valeurs du profil, chaîne du socle)"
+date = "2026-11-19"
+regime = "reel_normal"
+declarations = []
+qualites = ["etat_ou_demembrement"]
+identifiants_client = ["nif"]
+lignes = [{ prix = 7000, quantite = "1", traitement = "exonere" }]
+attendu_nets = [7000]
+attendu_total_hors_taxe = 7000
+attendu_taxes = [{ traitement = "exonere", base = 7000, taxe = 0 }]
+attendu_total_toutes_taxes = 7000
+attendu_ajoutes = []
+attendu_total_du = 7000
+attendu_retenues = []
+attendu_net_a_payer = "absent"
+attendu_arrondi_especes = 0
+attendu_arrondi = { niveau = "profil", unite = "profil", base_taxe = "profil", mode = "defaut_du_socle" }
+
+# --- Émission (S0.19) : la suite commune d'émission (coeur-adaptateurs/tests/emission.rs) scelle
+# ces documents d'essai sur ce profil, sans une ligne changée, comme sur la fixture France. Valeurs
+# lues du profil à la date d'émission : durée P11 en mois, qui attribue le numéro (P8), état (P12).
+
+[[emissions]]
+nom = "facture au réel normal (lignes de l'exemple officiel)"
+decide_par = "S0.19 (valeurs du profil, émission du socle)"
+date = "2026-11-19"
+type = "facture"
+regime = "reel_normal"
+identifiants_client = ["nif"]
+lignes = [
+  { prix = 500, quantite = "83", traitement = "normal" },
+  { prix = 64, quantite = "1", traitement = "normal" },
+]
+attendu = "emis"
+attendu_numero = { serie = "facture", rang = 1 }
+attendu_conservation_mois = 120
+attendu_total_du = 49461
+
+[[emissions]]
+nom = "facture au forfait : le traitement imposé, aucune taxe"
+decide_par = "S0.19 (valeurs du profil, émission du socle)"
+date = "2026-11-19"
+type = "facture"
+regime = "forfait"
+identifiants_client = []
+lignes = [{ prix = 2500, quantite = "2", traitement = "forfait" }]
+attendu = "emis"
+attendu_numero = { serie = "facture", rang = 1 }
+attendu_conservation_mois = 120
+attendu_total_du = 5000
+
+[[emissions]]
+nom = "facture d'acompte : type offert"
+decide_par = "S0.19 (valeurs du profil, émission du socle)"
+date = "2026-11-19"
+type = "facture_acompte"
+regime = "reel_normal"
+identifiants_client = []
+lignes = [{ prix = 1000, quantite = "1", traitement = "normal" }]
+attendu = "emis"
+attendu_numero = { serie = "facture_acompte", rang = 1 }
+attendu_conservation_mois = 120
+attendu_total_du = 1190

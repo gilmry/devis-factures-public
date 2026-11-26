@@ -1,0 +1,58 @@
+# Exceptions d'audit des dépendances Rust — décision T13 (Gilles Maury, 2026-11-20) : le
+# générateur typst de Carnet est repris ; les avis qu'il apporte deviennent des exceptions À
+# ÉCHÉANCE, datées et motivées. Une exception échue fait échouer le plancher, nommée
+# (harness/plancher/exceptions-audit.py) : à l'échéance, on retire la dépendance, on la met à
+# jour, ou on repose l'exception avec une nouvelle date et un nouveau motif.
+#
+# Seuls les avis APPORTÉS par typst (absents du verrou 4112d7e) sont ici ; les avis antérieurs
+# restent dans le rapport, triés en revue de jalon (plan de gestion des vulnérabilités).
+# Les gabarits (adaptateurs/gabarits/) ne lisent aucun fichier, n'appellent ni `bibliography`,
+# ni `yaml`, ni `xml`, ni `raw` coloré : les données sont injectées en JSON par `sys.inputs`.
+
+[[exception]]
+id = "RUSTSEC-2026-0194"
+motif = "quick-xml (via hayagriva/citationberg, bibliographie typst) : temps quadratique sur des attributs en double. Inatteignable : aucun gabarit ne lit de XML ni n'appelle bibliography ; aucune entrée utilisateur n'est analysée en XML."
+pose_le = 2026-11-20
+echeance = 2027-05-18
+
+[[exception]]
+id = "RUSTSEC-2026-0195"
+motif = "quick-xml (via hayagriva/citationberg) : allocation non bornée dans NsReader. Inatteignable, même motif que RUSTSEC-2026-0194."
+pose_le = 2026-11-20
+echeance = 2027-05-18
+
+[[exception]]
+id = "RUSTSEC-2025-0141"
+motif = "bincode non maintenu (via syntect, coloration du code typst) : aucun avis de faille ; aucun gabarit ne colore de code ; seules les définitions embarquées sont lues."
+pose_le = 2026-11-20
+echeance = 2027-05-18
+
+[[exception]]
+id = "RUSTSEC-2024-0320"
+motif = "yaml-rust non maintenu (via syntect) : aucun avis de faille ; aucun YAML venu de l'utilisateur."
+pose_le = 2026-11-20
+echeance = 2027-05-18
+
+[[exception]]
+id = "RUSTSEC-2024-0449"
+motif = "unsafe-libyaml non maintenu (via serde_yaml, hayagriva) : aucun avis de faille ; aucun gabarit n'appelle yaml ni bibliography."
+pose_le = 2026-11-20
+echeance = 2027-05-18
+
+[[exception]]
+id = "RUSTSEC-2024-0436"
+motif = "paste non maintenu (macro de compilation, via biblatex/hayagriva) : aucun code exécuté à l'exécution, aucun avis de faille."
+pose_le = 2026-11-20
+echeance = 2027-05-18
+
+[[exception]]
+id = "RUSTSEC-2026-0192"
+motif = "ttf-parser non maintenu (via fontdb, typst-pdf) : aucun avis de faille ; seules les polices embarquées dans typst sont lues (include_system_fonts(false)), aucune police fournie par l'utilisateur."
+pose_le = 2026-11-20
+echeance = 2027-05-18
+
+[[exception]]
+id = "RUSTSEC-2026-0206"
+motif = "rustybuzz non maintenu (via krilla, typst-pdf) : aucun avis de faille ; mise en forme du texte des polices embarquées seulement."
+pose_le = 2026-11-20
+echeance = 2027-05-18

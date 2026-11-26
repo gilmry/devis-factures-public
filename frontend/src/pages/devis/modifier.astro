@@ -1,0 +1,12 @@
+---
+// Modifier un devis (story 4.2) : `/app/devis/modifier/?id=…`. Page protégée. Neuve.
+import Gabarit from '../../layouts/Gabarit.astro';
+import BrouillonDevis from '../../composants/BrouillonDevis.svelte';
+import { modification } from '../../textes/devis';
+import '../../styles/fiches.css';
+import '../../styles/devis.css';
+---
+<Gabarit titre={modification.titre} protegee>
+  <h1>{modification.titre}</h1>
+  <BrouillonDevis client:load mode="modifier" />
+</Gabarit>

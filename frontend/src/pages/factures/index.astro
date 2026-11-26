@@ -1,0 +1,12 @@
+---
+// Mes factures (story 6.2) : la liste des brouillons de facture. Page protégée. Neuve.
+import Gabarit from '../../layouts/Gabarit.astro';
+import ListeFactures from '../../composants/ListeFactures.svelte';
+import { liste } from '../../textes/factures';
+import '../../styles/fiches.css';
+import '../../styles/devis.css';
+---
+<Gabarit titre={liste.titre} protegee>
+  <h1>{liste.titre}</h1>
+  <ListeFactures client:load />
+</Gabarit>

@@ -1,0 +1,14 @@
+---
+// Story 5.5 — la page du lien d'un devis (`/app/lien/#<jeton>`) : la seule page ouverte à un tiers
+// sans compte (architecture, « Données et flux »). Page publique : sans barre basse, sans garde ; le
+// gabarit la marque « noindex ». Le jeton suit le `#` : il n'est jamais envoyé avec la page.
+// Story 5.7 — la même page ouvre une facture ou un avoir par son lien de consultation
+// (`/app/lien/#document-<jeton>`) : l'îlot `PageDuLien` choisit d'après ce qui suit le `#`.
+import Gabarit from '../layouts/Gabarit.astro';
+import PageDuLien from '../composants/PageDuLien.svelte';
+import { page } from '../textes/lien';
+---
+<Gabarit titre={page.titre} publique>
+  <h1 id="titre-page-lien">{page.titre}</h1>
+  <PageDuLien client:load />
+</Gabarit>

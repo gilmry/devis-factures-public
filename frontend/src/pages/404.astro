@@ -1,0 +1,10 @@
+---
+// Page « introuvable » (S0.7) : servie par le programme pour toute page inconnue, avec le code 404.
+import Gabarit from '../layouts/Gabarit.astro';
+import { introuvable } from '../textes/socle';
+---
+<Gabarit titre={introuvable.titre}>
+  <h1>{introuvable.titre}</h1>
+  <p>{introuvable.message}</p>
+  <p><a class="bouton" href="/app/">{introuvable.retour}</a></p>
+</Gabarit>

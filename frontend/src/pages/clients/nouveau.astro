@@ -1,0 +1,12 @@
+---
+// Nouveau client (story 3.1). Page protégée. Neuve.
+// Story S2 : elle sert sans réseau (la fiche est gardée sur l'appareil).
+import Gabarit from '../../layouts/Gabarit.astro';
+import FormulaireClient from '../../composants/FormulaireClient.svelte';
+import { nouveau } from '../../textes/clients';
+import '../../styles/fiches.css';
+---
+<Gabarit titre={nouveau.titre} protegee sansReseau>
+  <h1>{nouveau.titre}</h1>
+  <FormulaireClient client:load mode="creer" />
+</Gabarit>

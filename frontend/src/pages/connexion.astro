@@ -1,0 +1,13 @@
+---
+// Se connecter (story 1.2). Repris de Carnet (frontend/src/pages/connexion.astro, commit 0599224c,
+// licence MIT, AVIS-TIERS.md), adapté : page publique, textes au catalogue, lien « créer un compte ».
+import Gabarit from '../layouts/Gabarit.astro';
+import Connexion from '../composants/Connexion.svelte';
+import { connexion, connexionOubli } from '../textes/identite';
+---
+<Gabarit titre={connexion.titre} publique>
+  <h1>{connexion.titre}</h1>
+  <Connexion client:load />
+  <p><a id="lien-oubli" class="lien-secondaire" href="/app/mot-de-passe-oublie/">{connexionOubli.lien}</a></p>
+  <p><a class="lien-secondaire" href="/app/inscription/">{connexion.pasDeCompte}</a></p>
+</Gabarit>

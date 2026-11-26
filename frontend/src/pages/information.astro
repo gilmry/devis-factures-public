@@ -1,0 +1,13 @@
+---
+// Le service et votre pays (story 6.10) : l'état du dispositif d'émission du pays de l'entreprise, et
+// l'avertissement montré avant chaque facture. Page protégée, en ligne seulement. Neuve.
+import Gabarit from '../layouts/Gabarit.astro';
+import Dispositif from '../composants/Dispositif.svelte';
+import { dispositif } from '../textes/dispositif';
+import '../styles/fiches.css';
+---
+<Gabarit titre={dispositif.titre} protegee>
+  <h1>{dispositif.titre}</h1>
+  <p>{dispositif.intro}</p>
+  <Dispositif client:load />
+</Gabarit>

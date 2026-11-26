@@ -1,0 +1,26 @@
+{
+  "slug": "dispositif",
+  "title": "Le service et mon pays (FR-072) : l'état du dispositif d'émission, et l'avertissement montré avant chaque facture (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné un compte neuf, dont l'entreprise est décrite, sans pays choisi"
+    },
+    {
+      "t": 2,
+      "texte": "Quand j'ouvre « Le service et votre pays »"
+    },
+    {
+      "t": 4,
+      "texte": "Alors la page me dit de choisir d'abord mon pays"
+    },
+    {
+      "t": 5,
+      "texte": "Quand je choisis le premier pays proposé, puis rouvre la page"
+    },
+    {
+      "t": 7,
+      "texte": "Alors l'état « requis, non raccordé » et l'avertissement du service y figurent, tels que le service les rend"
+    }
+  ]
+}

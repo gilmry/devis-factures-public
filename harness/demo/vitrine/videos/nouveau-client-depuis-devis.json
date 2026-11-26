@@ -1,0 +1,26 @@
+{
+  "slug": "nouveau-client-depuis-devis",
+  "title": "Créer un client sans quitter le devis (FC-2) : le panneau, la fiche créée et rattachée, la saisie du devis gardée (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné que je prépare un devis et que j'ai déjà un client, Awa"
+    },
+    {
+      "t": 3,
+      "texte": "Quand je choisis « nouveau client »"
+    },
+    {
+      "t": 4,
+      "texte": "Alors un panneau s'ouvre, dans la même page"
+    },
+    {
+      "t": 5,
+      "texte": "Quand je remplis la fiche de Bintou et l'enregistre, en appuyant deux fois"
+    },
+    {
+      "t": 7,
+      "texte": "Alors la fiche est créée, le brouillon lui est rattaché, et ma saisie du devis n'est pas perdue"
+    }
+  ]
+}

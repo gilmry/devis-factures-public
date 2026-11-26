@@ -1,0 +1,46 @@
+{
+  "slug": "registre-avoirs",
+  "title": "Tenir le registre des avoirs (FR-058) : une ligne par avoir, colonnes de la règle du pays, période, exports identiques, non proposé sans exigence (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné une facture émise à « Awa Essai », corrigée par deux avoirs, puis le client renommé"
+    },
+    {
+      "t": 3,
+      "texte": "Quand j'ouvre la facture, puis le registre des avoirs qu'elle propose"
+    },
+    {
+      "t": 5,
+      "texte": "Alors une ligne par avoir, les colonnes de la règle de mon pays dans son ordre, telles que le service les rend"
+    },
+    {
+      "t": 6,
+      "texte": "Alors il montre les documents tels qu'ils ont été émis : le motif, l'ancien nom du client, « non collectée » pour ce qui ne l'est pas"
+    },
+    {
+      "t": 7,
+      "texte": "Quand j'exporte le registre de la période, en fichier structuré puis imprimable"
+    },
+    {
+      "t": 9,
+      "texte": "Alors le fichier structuré est le registre affiché, case pour case"
+    },
+    {
+      "t": 10,
+      "texte": "Quand je choisis une période sans avoir, puis une période à l'envers"
+    },
+    {
+      "t": 11,
+      "texte": "Alors la première le dit vide, la seconde est refusée, la cause nommée ; une période à cheval sur deux années rend les mêmes lignes"
+    },
+    {
+      "t": 12,
+      "texte": "Quand un autre compte, qui n'a choisi aucun pays, ouvre le registre des avoirs"
+    },
+    {
+      "t": 15,
+      "texte": "Alors il ne lui est pas proposé : rien de mes avoirs, aucun export ; sans session, rien du tout"
+    }
+  ]
+}

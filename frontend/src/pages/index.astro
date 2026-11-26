@@ -1,0 +1,13 @@
+---
+// Accueil (S0.7 ; story 7.1 : reprendre là où j'en étais) : page protégée depuis 1.2, on y arrive
+// après la connexion ou la confirmation de son adresse.
+import Gabarit from '../layouts/Gabarit.astro';
+import Accueil from '../composants/Accueil.svelte';
+import { accueil } from '../textes/socle';
+import '../styles/fiches.css';
+import '../styles/devis.css';
+---
+<Gabarit titre={accueil.titre} protegee>
+  <h1>{accueil.titre}</h1>
+  <Accueil client:load />
+</Gabarit>

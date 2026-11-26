@@ -1,0 +1,86 @@
+{
+  "slug": "lien",
+  "title": "Le client ouvre son devis par un lien, sans compte, et y répond avec un code (FC-7, 360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné mon entreprise décrite, mon pays et un régime choisis, un client, trois devis envoyés"
+    },
+    {
+      "t": 5,
+      "texte": "Quand je demande le lien du devis depuis sa fiche"
+    },
+    {
+      "t": 7,
+      "texte": "Alors j'obtiens une adresse propre à ce devis, le jeton après le #"
+    },
+    {
+      "t": 8,
+      "texte": "Quand mon client ouvre le lien sur son téléphone, sans compte"
+    },
+    {
+      "t": 9,
+      "texte": "Alors il voit ce devis, tel que l'envoi l'a figé, et rien d'autre"
+    },
+    {
+      "t": 10,
+      "texte": "Alors la page se rouvre telle quelle"
+    },
+    {
+      "t": 12,
+      "texte": "Quand je redemande le lien"
+    },
+    {
+      "t": 13,
+      "texte": "Alors un nouveau lien ; l'ancien ne s'ouvre plus, le nouveau si"
+    },
+    {
+      "t": 18,
+      "texte": "Quand le lien d'un devis que j'annule ensuite est ouvert"
+    },
+    {
+      "t": 21,
+      "texte": "Alors le client voit l'état seul, le contenu n'est plus montré"
+    },
+    {
+      "t": 22,
+      "texte": "Quand mon client demande un code depuis la page du lien"
+    },
+    {
+      "t": 24,
+      "texte": "Alors le code lui parvient, à l'adresse que porte le devis"
+    },
+    {
+      "t": 25,
+      "texte": "Quand il saisit un code faux"
+    },
+    {
+      "t": 28,
+      "texte": "Alors le service le refuse et dit combien d'essais restent ; rien ne change"
+    },
+    {
+      "t": 29,
+      "texte": "Quand il saisit le bon code et accepte"
+    },
+    {
+      "t": 31,
+      "texte": "Alors le devis est accepté, une seule fois ; je vois « accepté par le lien »"
+    },
+    {
+      "t": 33,
+      "texte": "Quand le client d'un autre devis le refuse avec son code"
+    },
+    {
+      "t": 38,
+      "texte": "Alors le devis est refusé"
+    },
+    {
+      "t": 39,
+      "texte": "Quand un autre compte tente d'obtenir le lien de mon devis"
+    },
+    {
+      "t": 42,
+      "texte": "Alors il reçoit la réponse d'un devis absent"
+    }
+  ]
+}

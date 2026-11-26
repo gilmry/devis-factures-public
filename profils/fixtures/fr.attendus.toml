@@ -1,0 +1,84 @@
+# Valeurs attendues de la fixture France (S0.16) : cas construits sur les valeurs de la fixture et
+# la chaîne du socle, sans source fiscale (tests seulement). Montants en centimes : la monnaie a
+# deux décimales, lues du profil (P1). Aucun prélèvement (P9 vide) : jamais de net à payer.
+
+[attendus]
+profil = "FR"
+revision = 4
+
+[[cas]]
+nom = "taux normal, deux décimales"
+provenance = "cas_construit"
+decide_par = "S0.16 (valeurs de la fixture, chaîne du socle)"
+date = "2026-11-19"
+regime = "hors_franchise"
+declarations = []
+qualites = []
+identifiants_client = []
+lignes = [{ prix = 1234, quantite = "3", traitement = "normal" }]
+attendu_nets = [3702]
+attendu_total_hors_taxe = 3702
+attendu_taxes = [{ traitement = "normal", base = 3702, taxe = 740 }]
+attendu_total_toutes_taxes = 4442
+attendu_ajoutes = []
+attendu_total_du = 4442
+attendu_retenues = []
+attendu_net_a_payer = "absent"
+attendu_arrondi_especes = 0
+attendu_arrondi = { niveau = "defaut_du_socle", unite = "defaut_du_socle", base_taxe = "defaut_du_socle", mode = "defaut_du_socle" }
+
+[[cas]]
+nom = "quatre taux dont deux à virgule, remise de ligne"
+provenance = "cas_construit"
+decide_par = "S0.16 (valeurs de la fixture, chaîne du socle)"
+date = "2026-11-19"
+regime = "hors_franchise"
+declarations = []
+qualites = []
+identifiants_client = []
+lignes = [
+  { prix = 1999, quantite = "1", traitement = "reduit" },
+  { prix = 1000, quantite = "1", traitement = "particulier" },
+  { prix = 4550, quantite = "2", remise = 100, traitement = "intermediaire" },
+  { prix = 333, quantite = "0.5", traitement = "normal" },
+]
+attendu_nets = [1999, 1000, 9000, 167]
+attendu_total_hors_taxe = 12166
+attendu_taxes = [
+  { traitement = "reduit", base = 1999, taxe = 110 },
+  { traitement = "particulier", base = 1000, taxe = 21 },
+  { traitement = "intermediaire", base = 9000, taxe = 900 },
+  { traitement = "normal", base = 167, taxe = 33 },
+]
+attendu_total_toutes_taxes = 13230
+attendu_ajoutes = []
+attendu_total_du = 13230
+attendu_retenues = []
+attendu_net_a_payer = "absent"
+attendu_arrondi_especes = 0
+attendu_arrondi = { niveau = "defaut_du_socle", unite = "defaut_du_socle", base_taxe = "defaut_du_socle", mode = "defaut_du_socle" }
+
+# --- Émission (S0.19) : mêmes cas que pour le profil livré, joués par la même suite.
+
+[[emissions]]
+nom = "facture hors franchise"
+decide_par = "S0.19 (valeurs de la fixture, émission du socle)"
+date = "2026-11-19"
+type = "facture"
+regime = "hors_franchise"
+identifiants_client = []
+lignes = [{ prix = 1234, quantite = "3", traitement = "normal" }]
+attendu = "emis"
+attendu_numero = { serie = "facture", rang = 1 }
+attendu_conservation_mois = 120
+attendu_total_du = 4442
+
+[[emissions]]
+nom = "facture d'acompte : type non offert par la fixture"
+decide_par = "S0.19 (valeurs de la fixture, émission du socle)"
+date = "2026-11-19"
+type = "facture_acompte"
+regime = "hors_franchise"
+identifiants_client = []
+lignes = [{ prix = 1000, quantite = "1", traitement = "normal" }]
+attendu = "refus_type_non_offert"

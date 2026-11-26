@@ -1,0 +1,39 @@
+/* Brouillons de devis (stories 4.1 et 4.2), téléphone d'abord : chaque ligne est un bloc lisible à
+   360 px, ses gestes (monter, descendre, retirer) en zones tactiles d'au moins 44 px ; aucun
+   défilement horizontal. */
+.formulaire select {
+  min-height: var(--tactile); width: 100%; padding: 0 0.75rem; font: inherit;
+  border: 1px solid var(--attenue); border-radius: 0.5rem; background: var(--fond); color: var(--texte);
+}
+.lignes-devis { border: 0; margin: 0.75rem 0; padding: 0; }
+.lignes-devis legend { font-weight: 600; padding: 0; margin-bottom: 0.25rem; }
+.liste-lignes { list-style: none; margin: 0.5rem 0; padding: 0; }
+.ligne-devis { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.75rem 0; border-top: 1px solid var(--bordure); }
+.ligne-devis:last-child { border-bottom: 1px solid var(--bordure); }
+.quantite-unite { display: flex; gap: 0.75rem; }
+.quantite-unite > span { display: flex; flex-direction: column; gap: 0.25rem; flex: 1 1 0; min-width: 0; }
+.gestes-ligne { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.formulaire button.geste, button.geste {
+  min-height: var(--tactile); margin-top: 0; padding: 0 0.75rem; font: inherit; font-weight: 400;
+  border: 1px solid var(--accent); border-radius: 0.5rem; background: var(--fond); color: var(--accent); cursor: pointer;
+}
+.formulaire button.geste:disabled { opacity: 0.4; cursor: default; }
+.ecran h2.titre-lignes { font-size: 1.0625rem; margin: 0.5rem 0; }
+.ligne-lue { display: flex; flex-direction: column; padding: 0.5rem 0; border-bottom: 1px solid var(--bordure); overflow-wrap: anywhere; }
+.liste-lignes.lecture { border-top: 1px solid var(--bordure); }
+.ligne-devis-liste .a-rattacher { color: #8a4b00; }
+button.bouton.danger { background: #8a1c1c; }
+.fiche dd a { color: var(--accent); }
+.a-rattacher { font-weight: 600; color: #8a4b00; }
+/* « Mon pays et mon régime » (story 2.2) : un bloc sous l'identité de l'entreprise. */
+.bloc-reglage { margin-top: 1.5rem; padding-top: 0.5rem; border-top: 1px solid var(--bordure); }
+.choix-colonne { flex-direction: column; }
+/* Story 3.6 : le panneau « nouveau client », dans l'îlot du brouillon. */
+.panneau { margin: 0.75rem 0; padding: 0.75rem; border: 1px solid var(--accent); border-radius: 0.5rem; }
+.formulaire[hidden], p[hidden] { display: none; }
+/* Accueil (story 7.1) : « nouveau devis » en premier geste, « nouveau client » à côté. */
+.gestes-accueil { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.geste-lien { display: inline-flex; align-items: center; min-height: var(--tactile); padding: 0 1rem; border: 1px solid var(--accent); border-radius: 0.5rem; color: var(--accent); text-decoration: none; }
+.ecran h2.titre-section { font-size: 1.0625rem; margin: 1rem 0 0.25rem; }
+.guide { list-style: none; margin: 0; padding: 0; }
+#guide p { margin: 0.25rem 0; }

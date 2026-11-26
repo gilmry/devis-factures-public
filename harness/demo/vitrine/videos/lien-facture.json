@@ -1,0 +1,82 @@
+{
+  "slug": "lien-facture",
+  "title": "Le client consulte et télécharge sa facture par un lien, sans compte (FR-045, FC-6) (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné mon entreprise décrite, mon pays et un régime choisis, une facture émise à « Awa Essai », un brouillon de facture"
+    },
+    {
+      "t": 3,
+      "texte": "Alors un brouillon de facture n'a pas de lien : ni à l'écran, ni par le service"
+    },
+    {
+      "t": 5,
+      "texte": "Quand j'ouvre la facture émise et je demande son lien de consultation"
+    },
+    {
+      "t": 7,
+      "texte": "Alors j'obtiens une adresse propre à cette facture, à transmettre, valable trente jours ; la remise est notée"
+    },
+    {
+      "t": 8,
+      "texte": "Quand mon client ouvre ce lien sur son téléphone, sans compte"
+    },
+    {
+      "t": 9,
+      "texte": "Alors il voit cette facture telle qu'elle a été émise, et rien d'autre : aucun identifiant, rien en cache"
+    },
+    {
+      "t": 10,
+      "texte": "Quand il télécharge le fichier de la facture"
+    },
+    {
+      "t": 13,
+      "texte": "Alors c'est le même fichier que ma version à remettre, au bit près"
+    },
+    {
+      "t": 14,
+      "texte": "Alors le jeton n'est passé par aucune adresse : il reste après le « # » et dans le corps des demandes"
+    },
+    {
+      "t": 15,
+      "texte": "Quand je corrige la facture par un avoir, et mon client rouvre le même lien"
+    },
+    {
+      "t": 17,
+      "texte": "Alors la facture est montrée inchangée, et la page dit qu'un avoir existe, sans le montrer"
+    },
+    {
+      "t": 18,
+      "texte": "Quand je demande le lien de l'avoir, et mon client l'ouvre"
+    },
+    {
+      "t": 21,
+      "texte": "Alors il voit l'avoir : la facture qu'il corrige, son motif ; et peut en télécharger le fichier"
+    },
+    {
+      "t": 22,
+      "texte": "Quand je redemande le lien de la facture"
+    },
+    {
+      "t": 23,
+      "texte": "Alors le nouveau lien ouvre la facture ; l'ancien ne mène plus à rien"
+    },
+    {
+      "t": 26,
+      "texte": "Quand je retire le lien de la facture"
+    },
+    {
+      "t": 27,
+      "texte": "Alors mon client ne voit plus rien de la facture, avec la même réponse qu'un lien inconnu ; le lien de l'avoir vaut toujours"
+    },
+    {
+      "t": 32,
+      "texte": "Alors le lien d'un devis s'ouvre toujours sur la même page ; un lien de facture n'y ouvre aucun devis"
+    },
+    {
+      "t": 34,
+      "texte": "Alors un autre compte n'obtient, ne retire ni ne voit les liens de ma facture (introuvable)"
+    }
+  ]
+}

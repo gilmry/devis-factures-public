@@ -1,0 +1,22 @@
+{
+  "name": "devis-factures-frontend",
+  "private": true,
+  "type": "module",
+  "description": "Couche 4 — écrans : n'appellent le service que par le client typé généré (src/genere/api.ts), derrière un seul fichier d'accès réseau (src/client.ts).",
+  "scripts": {
+    "gen:api": "openapi-typescript ../openapi/api.json -o src/genere/api.ts",
+    "check": "tsc --noEmit -p .",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "openapi-fetch": "0.17.0"
+  },
+  "devDependencies": {
+    "@astrojs/svelte": "9.1.2",
+    "astro": "7.4.5",
+    "axe-core": "4.10.3",
+    "openapi-typescript": "7.13.0",
+    "svelte": "5.57.3",
+    "typescript": "5.9.3"
+  }
+}

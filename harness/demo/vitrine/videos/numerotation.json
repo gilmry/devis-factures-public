@@ -1,0 +1,42 @@
+{
+  "slug": "numerotation",
+  "title": "La forme de mes numéros (FR-012) : comment mes documents seront numérotés ; rien à régler si la règle de mon pays ne le permet pas (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné un compte neuf, dont l'entreprise est décrite, sans pays choisi"
+    },
+    {
+      "t": 3,
+      "texte": "Quand j'ouvre « Mon entreprise »"
+    },
+    {
+      "t": 5,
+      "texte": "Alors la zone « numérotation » me dit de choisir d'abord mon pays"
+    },
+    {
+      "t": 6,
+      "texte": "Quand je choisis mon pays et mon régime, puis rouvre la page"
+    },
+    {
+      "t": 8,
+      "texte": "Alors je vois comment mes documents seront numérotés, sans rien à régler"
+    },
+    {
+      "t": 9,
+      "texte": "Quand un réglage est envoyé directement au service, quel que soit l'écran"
+    },
+    {
+      "t": 10,
+      "texte": "Alors il est refusé, nommé, et rien n'est écrit"
+    },
+    {
+      "t": 11,
+      "texte": "Quand la règle du pays permettrait un préfixe par type (réponse simulée)"
+    },
+    {
+      "t": 13,
+      "texte": "Alors un champ « préfixe » par type, avec ses premiers numéros, et aucun champ de numéro"
+    }
+  ]
+}

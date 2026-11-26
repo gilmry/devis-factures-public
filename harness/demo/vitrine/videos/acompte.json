@@ -1,0 +1,114 @@
+{
+  "slug": "acompte",
+  "title": "Demander un acompte sur un devis accepté (FR-057) : proposé si le pays l'offre, préparé et émis comme une facture, rien n'est déduit de la facture du devis (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné un devis envoyé à « Awa Essai », accepté, dans un pays qui propose la facture d'acompte"
+    },
+    {
+      "t": 3,
+      "texte": "Quand j'ouvre la fiche du devis accepté"
+    },
+    {
+      "t": 5,
+      "texte": "Alors on me propose, à côté de la transformation, de demander un acompte"
+    },
+    {
+      "t": 6,
+      "texte": "Quand je demande un acompte"
+    },
+    {
+      "t": 7,
+      "texte": "Alors un brouillon de facture d'acompte s'ouvre : le client du devis, aucune ligne calculée, le devis reste accepté"
+    },
+    {
+      "t": 8,
+      "texte": "Quand j'écris ce que je demande et j'enregistre"
+    },
+    {
+      "t": 9,
+      "texte": "Alors la fiche dit « Facture d'acompte » et garde la trace du devis"
+    },
+    {
+      "t": 11,
+      "texte": "Quand je demande à l'émettre"
+    },
+    {
+      "t": 12,
+      "texte": "Alors le service me montre d'abord l'avertissement que mon pays exige, sans rien émettre"
+    },
+    {
+      "t": 13,
+      "texte": "Quand je confirme l'émission"
+    },
+    {
+      "t": 14,
+      "texte": "Alors la facture d'acompte est émise, figée, listée au suivi sous son type, et son fichier se fabrique"
+    },
+    {
+      "t": 15,
+      "texte": "Quand j'obtiens le document de la facture d'acompte"
+    },
+    {
+      "t": 17,
+      "texte": "Quand je note le paiement reçu, puis je demande un second acompte sur le même devis"
+    },
+    {
+      "t": 18,
+      "texte": "Alors l'acompte est payé ; le devis porte deux acomptes distincts, et la demande rejouée n'en a pas créé un troisième"
+    },
+    {
+      "t": 19,
+      "texte": "Quand je transforme ensuite le devis en facture"
+    },
+    {
+      "t": 21,
+      "texte": "Alors la facture du devis garde ses lignes entières : rien n'est déduit ; les acomptes sont nommés et le service prévient"
+    },
+    {
+      "t": 22,
+      "texte": "Alors le devis transformé ne reçoit plus d'acompte, et l'acompte nomme la facture du devis"
+    },
+    {
+      "t": 24,
+      "texte": "Quand je corrige le second acompte par un avoir, puis je l'annule par un avoir total"
+    },
+    {
+      "t": 25,
+      "texte": "Alors l'acompte annulé reste lisible, son avoir est au suivi, et il ne reçoit plus de paiement"
+    },
+    {
+      "t": 26,
+      "texte": "Quand je demande le lien de consultation de l'acompte, mon client l'ouvre et télécharge le fichier"
+    },
+    {
+      "t": 31,
+      "texte": "Alors l'export pour le comptable porte l'acompte sous son type, avec son fichier"
+    },
+    {
+      "t": 33,
+      "texte": "Quand je prépare une facture d'acompte sans devis, depuis la page d'une nouvelle facture"
+    },
+    {
+      "t": 35,
+      "texte": "Alors un brouillon de facture d'acompte s'ouvre, sans devis, à rattacher à un client"
+    },
+    {
+      "t": 36,
+      "texte": "Quand j'ouvre la liste de mes factures"
+    },
+    {
+      "t": 38,
+      "texte": "Alors les factures d'acompte y sont nommées comme telles"
+    },
+    {
+      "t": 39,
+      "texte": "Alors l'écran ne décide ni du type ni d'une déduction : le service refuse ce qu'il n'attend pas"
+    },
+    {
+      "t": 40,
+      "texte": "Alors un autre compte, sans pays choisi, ne se voit rien proposer et n'atteint ni le devis ni les acomptes"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Termes interdits (story 6.14 ; FR-072, part « termes interdits » ; ADR-016, point 6). Liste du
+# produit, tenue avec les textes de P12, « à valider » (R1). Le service n'écrit jamais, nulle part,
+# qu'il est certifié, ni que les documents sont conformes : chaque ligne est un motif cherché par
+# `harness/termes.py` (contrôle TI1 de `verify`) dans ce que le service écrit (catalogue des textes
+# des écrans, gabarits des documents et des courriels, messages, contrat, textes du produit rangés
+# dans les profils). Les motifs portent sur le texte plié : minuscules, sans accents, apostrophe
+# droite ; casse, accent manquant, féminin et pluriel sont donc pris. Les affirmations niées (« non
+# certifiée ») sont dans `termes-interdits.exceptions.txt`, à côté. Fichier en .txt, jamais en .toml :
+# ce n'est pas un profil (PRF1, FIS1 et l'empreinte du cœur ne le lisent pas).
+certifie
+certifiee
+certifies
+certifiees
+homologue
+homologuee
+homologues
+homologuees
+conforme
+conformes
+accepte par l'administration
+acceptee par l'administration
+acceptes par l'administration
+acceptees par l'administration
+ouvre droit a deduction
+ouvre droit a la deduction
+ouvrent droit a deduction
+ouvrent droit a la deduction

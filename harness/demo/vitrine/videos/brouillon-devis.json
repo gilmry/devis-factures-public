@@ -1,0 +1,110 @@
+{
+  "slug": "brouillon-devis",
+  "title": "Mes devis (FC-1, FC-2) : préparer un brouillon pour un client ou « à rattacher », le reprendre, le modifier, lui rattacher un client, le supprimer (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné que je suis connecté, sans aucun client ni aucun devis"
+    },
+    {
+      "t": 3,
+      "texte": "Alors l'accueil me propose d'abord « nouveau devis », et me guide : décrire mon entreprise, ajouter un client"
+    },
+    {
+      "t": 4,
+      "texte": "Quand j'ouvre « Devis »"
+    },
+    {
+      "t": 5,
+      "texte": "Alors un message m'invite à préparer mon premier devis"
+    },
+    {
+      "t": 6,
+      "texte": "Quand j'ouvre « nouveau devis »"
+    },
+    {
+      "t": 7,
+      "texte": "Alors l'écran me propose d'ajouter un client, ou de continuer sans"
+    },
+    {
+      "t": 8,
+      "texte": "Quand je continue sans client, j'ajoute une ligne et j'enregistre"
+    },
+    {
+      "t": 10,
+      "texte": "Alors le brouillon est enregistré « à rattacher », sans aucune référence de document"
+    },
+    {
+      "t": 11,
+      "texte": "Étant donné que j'ai maintenant un client"
+    },
+    {
+      "t": 12,
+      "texte": "Quand j'ouvre « nouveau devis »"
+    },
+    {
+      "t": 13,
+      "texte": "Quand je choisis mon client, j'ajoute deux lignes, une validité, des notes et des conditions"
+    },
+    {
+      "t": 15,
+      "texte": "Quand j'enregistre, en appuyant deux fois"
+    },
+    {
+      "t": 16,
+      "texte": "Alors le brouillon existe, à l'état « brouillon », avec mon client et les lignes dans l'ordre saisi"
+    },
+    {
+      "t": 17,
+      "texte": "Quand j'ouvre la liste de mes devis"
+    },
+    {
+      "t": 18,
+      "texte": "Alors je vois chacun avec son client et sa date de création ; un brouillon sans client est marqué « à rattacher »"
+    },
+    {
+      "t": 19,
+      "texte": "Quand je reviens à l'accueil"
+    },
+    {
+      "t": 20,
+      "texte": "Alors je vois mes derniers devis, avec leur client ou « à rattacher » et leur date, et mes derniers clients"
+    },
+    {
+      "t": 23,
+      "texte": "Quand j'ouvre un brouillon depuis l'accueil, en un geste"
+    },
+    {
+      "t": 24,
+      "texte": "Quand je choisis « modifier »"
+    },
+    {
+      "t": 25,
+      "texte": "Quand je déplace la dernière ligne en tête, j'en retire une, j'en ajoute une, et j'enregistre"
+    },
+    {
+      "t": 26,
+      "texte": "Alors il montre les lignes dans leur nouvel ordre"
+    },
+    {
+      "t": 27,
+      "texte": "Quand j'ouvre un brouillon « à rattacher », lui choisis mon client et j'enregistre"
+    },
+    {
+      "t": 29,
+      "texte": "Alors il montre ce client et n'est plus « à rattacher »"
+    },
+    {
+      "t": 30,
+      "texte": "Quand je supprime un brouillon, après confirmation"
+    },
+    {
+      "t": 32,
+      "texte": "Alors il disparaît de la liste et ne peut plus être ouvert"
+    },
+    {
+      "t": 34,
+      "texte": "Alors il n'apparaît plus non plus sur l'accueil"
+    }
+  ]
+}

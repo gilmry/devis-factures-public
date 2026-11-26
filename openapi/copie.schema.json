@@ -1,0 +1,860 @@
+{
+  "$defs": {
+    "CopieBrouillon": {
+      "additionalProperties": false,
+      "description": "Un brouillon de devis ou de facture : rien n'en est émis.",
+      "properties": {
+        "client_id": {
+          "description": "Le client (UUID) ; `null` : à rattacher.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cree_le": {
+          "type": "string"
+        },
+        "devis_origine": {
+          "description": "Le devis d'où la facture vient (UUID).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "echeance": {
+          "description": "L'échéance d'une facture (date).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exclusions": {
+          "items": {
+            "$ref": "#/$defs/CopieExclusion"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "lignes": {
+          "items": {
+            "$ref": "#/$defs/CopieLigne"
+          },
+          "type": "array"
+        },
+        "modifie_le": {
+          "type": "string"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type_document": {
+          "description": "`devis`, `facture` ou `facture_acompte`.",
+          "type": "string"
+        },
+        "validite": {
+          "description": "La validité d'un devis (date).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "format": "int64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "type_document",
+        "client_id",
+        "validite",
+        "echeance",
+        "notes",
+        "conditions",
+        "exclusions",
+        "devis_origine",
+        "lignes",
+        "version",
+        "cree_le",
+        "modifie_le"
+      ],
+      "type": "object"
+    },
+    "CopieClient": {
+      "additionalProperties": false,
+      "description": "Une fiche client, courante ou archivée.",
+      "properties": {
+        "adresse": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "adresse_electronique": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "archive_le": {
+          "description": "Instant d'archivage (ISO 8601, UTC) ; `null` : fiche courante.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cree_le": {
+          "type": "string"
+        },
+        "id": {
+          "description": "Identifiant (UUID).",
+          "type": "string"
+        },
+        "identifiants": {
+          "items": {
+            "$ref": "#/$defs/CopieIdentifiant"
+          },
+          "type": "array"
+        },
+        "modifie_le": {
+          "type": "string"
+        },
+        "nom": {
+          "type": "string"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "qualites": {
+          "description": "Clés des qualités au profil.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "telephone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type_client": {
+          "description": "`particulier` ou `entreprise`.",
+          "type": "string"
+        },
+        "ville": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "nom",
+        "type_client",
+        "adresse",
+        "ville",
+        "telephone",
+        "adresse_electronique",
+        "notes",
+        "qualites",
+        "identifiants",
+        "archive_le",
+        "cree_le",
+        "modifie_le"
+      ],
+      "type": "object"
+    },
+    "CopieDocument": {
+      "additionalProperties": false,
+      "description": "Un document émis : ses données figées à l'émission, son **instantané recopié tel qu'il est\ngardé** (texte canonique ; `empreinte_contenu` est le SHA-256 de ce texte, et se recalcule), ses\npaiements et ses remises ; son fichier PDF dans l'archive, ou son absence et son motif.",
+      "properties": {
+        "base_des_fuseaux": {
+          "type": "string"
+        },
+        "client": {
+          "description": "Le client (UUID).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "coeur_empreinte": {
+          "type": "string"
+        },
+        "coeur_version": {
+          "type": "string"
+        },
+        "conservation_mois": {
+          "description": "Durée de conservation figée à l'émission, en mois ; absente : non renseignée au profil.",
+          "format": "int32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "document_origine": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "emis_le": {
+          "description": "Date d'émission, au fuseau du profil.",
+          "type": "string"
+        },
+        "empreinte_contenu": {
+          "type": "string"
+        },
+        "etat_emission": {
+          "description": "`emis`, `en_attente_de_certification` ou `refuse_par_le_dispositif`.",
+          "type": "string"
+        },
+        "etat_suivi": {
+          "description": "État de suivi du devis ou de la facture d'où il vient (`envoye`, `accepte`, `emise`…).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fichier": {
+          "description": "Chemin du fichier PDF dans l'archive ; `null` : pas de fichier (voir `motif_absence`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fuseau": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "instantane": {
+          "type": "string"
+        },
+        "motif_absence": {
+          "description": "Pourquoi le fichier manque : `document_non_emis`, `fichier_trop_lourd`, `rendu_en_echec`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "origine_id": {
+          "description": "Le devis ou le brouillon de facture d'où il vient (UUID).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "paiements": {
+          "items": {
+            "$ref": "#/$defs/CopiePaiement"
+          },
+          "type": "array"
+        },
+        "profil_code": {
+          "type": "string"
+        },
+        "profil_empreinte": {
+          "type": "string"
+        },
+        "profil_revision": {
+          "format": "int32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reference": {
+          "description": "La référence visible (préfixe et rang).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "remises": {
+          "items": {
+            "$ref": "#/$defs/CopieRemise"
+          },
+          "type": "array"
+        },
+        "reponse": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/CopieReponse"
+            }
+          ]
+        },
+        "type_document": {
+          "description": "`devis`, `facture`, `facture_acompte` ou `avoir`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type_document",
+        "etat_emission",
+        "etat_suivi",
+        "origine_id",
+        "reference",
+        "emis_le",
+        "document_origine",
+        "client",
+        "fuseau",
+        "base_des_fuseaux",
+        "profil_code",
+        "profil_revision",
+        "profil_empreinte",
+        "coeur_version",
+        "coeur_empreinte",
+        "instantane",
+        "empreinte_contenu",
+        "paiements",
+        "remises",
+        "reponse",
+        "fichier",
+        "motif_absence"
+      ],
+      "type": "object"
+    },
+    "CopieDonnees": {
+      "additionalProperties": false,
+      "description": "`donnees.json` : l'en-tête du format, puis toutes les données du compte.",
+      "properties": {
+        "brouillons": {
+          "items": {
+            "$ref": "#/$defs/CopieBrouillon"
+          },
+          "type": "array"
+        },
+        "clients": {
+          "items": {
+            "$ref": "#/$defs/CopieClient"
+          },
+          "type": "array"
+        },
+        "documents_emis": {
+          "items": {
+            "$ref": "#/$defs/CopieDocument"
+          },
+          "type": "array"
+        },
+        "entreprise": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/CopieEntreprise"
+            }
+          ]
+        },
+        "format": {
+          "description": "`devis-factures.copie`.",
+          "type": "string"
+        },
+        "identifiants_legaux": {
+          "description": "Les identifiants légaux de l'entreprise.",
+          "items": {
+            "$ref": "#/$defs/CopieIdentifiant"
+          },
+          "type": "array"
+        },
+        "perimetre": {
+          "description": "`compte` : toutes les données du compte.",
+          "type": "string"
+        },
+        "prestations": {
+          "items": {
+            "$ref": "#/$defs/CopiePrestation"
+          },
+          "type": "array"
+        },
+        "produite_le": {
+          "description": "Instant de production (ISO 8601, UTC).",
+          "type": "string"
+        },
+        "profil": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/CopieProfil",
+              "description": "Le profil du compte ; `null` : pays pas encore choisi."
+            }
+          ]
+        },
+        "version_format": {
+          "description": "Version du format (entier) : un ajout facultatif la garde, un retrait l'incrémente.",
+          "format": "int32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "format",
+        "version_format",
+        "produite_le",
+        "perimetre",
+        "profil",
+        "entreprise",
+        "identifiants_legaux",
+        "clients",
+        "prestations",
+        "brouillons",
+        "documents_emis"
+      ],
+      "type": "object"
+    },
+    "CopieDroit": {
+      "additionalProperties": false,
+      "description": "Un droit né d'un paiement, avec les valeurs du profil qui ont servi (texte canonique).",
+      "properties": {
+        "libelle": {
+          "type": "string"
+        },
+        "montant": {
+          "$ref": "#/$defs/CopieMontant"
+        },
+        "prelevement": {
+          "type": "string"
+        },
+        "regle_attente": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "valeurs": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "prelevement",
+        "libelle",
+        "montant",
+        "regle_attente",
+        "valeurs"
+      ],
+      "type": "object"
+    },
+    "CopieEntreprise": {
+      "additionalProperties": false,
+      "description": "L'identité de l'entreprise, son pays, son régime et ses déclarations (clés du profil), ses\nréférences bancaires.",
+      "properties": {
+        "activite": {
+          "type": "string"
+        },
+        "adresse": {
+          "type": "string"
+        },
+        "courriel": {
+          "type": "string"
+        },
+        "cree_le": {
+          "description": "Instant de création (ISO 8601, UTC).",
+          "type": "string"
+        },
+        "declarations": {
+          "description": "Clés des déclarations au profil.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "forme": {
+          "type": "string"
+        },
+        "modifie_le": {
+          "type": "string"
+        },
+        "nom": {
+          "type": "string"
+        },
+        "pays": {
+          "description": "Code du profil du pays choisi (clé) ; `null` : pas encore choisi.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "references_bancaires": {
+          "type": "string"
+        },
+        "regime": {
+          "description": "Clé du régime au profil ; `null` : pas encore choisi.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "telephone": {
+          "type": "string"
+        },
+        "ville": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "nom",
+        "forme",
+        "activite",
+        "adresse",
+        "ville",
+        "telephone",
+        "courriel",
+        "references_bancaires",
+        "pays",
+        "regime",
+        "declarations",
+        "cree_le",
+        "modifie_le"
+      ],
+      "type": "object"
+    },
+    "CopieExclusion": {
+      "additionalProperties": false,
+      "description": "Une exclusion ou dispense déclarée sur un brouillon : prélèvement, sorte et motif (clés du profil).",
+      "properties": {
+        "motif": {
+          "type": "string"
+        },
+        "prelevement": {
+          "type": "string"
+        },
+        "sorte": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "prelevement",
+        "sorte",
+        "motif"
+      ],
+      "type": "object"
+    },
+    "CopieIdentifiant": {
+      "additionalProperties": false,
+      "description": "Un identifiant légal : son type (clé du profil) et sa valeur, dans l'ordre saisi.",
+      "properties": {
+        "type_identifiant": {
+          "type": "string"
+        },
+        "valeur": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type_identifiant",
+        "valeur"
+      ],
+      "type": "object"
+    },
+    "CopieLigne": {
+      "additionalProperties": false,
+      "description": "Une ligne d'un brouillon. La quantité est un nombre décimal exact, écrit en texte (`2.5`).",
+      "properties": {
+        "designation": {
+          "type": "string"
+        },
+        "operation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prix_unitaire": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/CopieMontant"
+            }
+          ]
+        },
+        "quantite": {
+          "type": "string"
+        },
+        "rang": {
+          "format": "int32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "remise": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/CopieMontant"
+            }
+          ]
+        },
+        "traitement": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unite": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "rang",
+        "designation",
+        "quantite",
+        "unite",
+        "prix_unitaire",
+        "remise",
+        "traitement",
+        "operation"
+      ],
+      "type": "object"
+    },
+    "CopieMontant": {
+      "additionalProperties": false,
+      "description": "Un montant : un entier d'unités mineures, le code de sa monnaie, et son nombre de décimales tel\nque le profil le dit (absent : aucun profil du catalogue ne connaît cette monnaie).",
+      "properties": {
+        "decimales": {
+          "format": "int32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "monnaie": {
+          "type": "string"
+        },
+        "unites_mineures": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "unites_mineures",
+        "monnaie"
+      ],
+      "type": "object"
+    },
+    "CopiePaiement": {
+      "additionalProperties": false,
+      "description": "Un paiement reçu d'une facture émise ; une contre-passation cite le paiement qu'elle annule.",
+      "properties": {
+        "contre_passe": {
+          "description": "Le paiement contre-passé (UUID).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date": {
+          "description": "Date du paiement.",
+          "type": "string"
+        },
+        "droits": {
+          "items": {
+            "$ref": "#/$defs/CopieDroit"
+          },
+          "type": "array"
+        },
+        "enregistre_le": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "montant": {
+          "$ref": "#/$defs/CopieMontant"
+        },
+        "moyen": {
+          "description": "Clé du moyen au profil.",
+          "type": "string"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "montant",
+        "moyen",
+        "note",
+        "contre_passe",
+        "enregistre_le",
+        "droits"
+      ],
+      "type": "object"
+    },
+    "CopiePrestation": {
+      "additionalProperties": false,
+      "description": "Une prestation habituelle.",
+      "properties": {
+        "cree_le": {
+          "type": "string"
+        },
+        "designation": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "modifie_le": {
+          "type": "string"
+        },
+        "operation": {
+          "description": "Clé de l'opération au profil.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prix_unitaire": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/CopieMontant"
+            }
+          ]
+        },
+        "traitement": {
+          "description": "Clé du traitement au profil.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unite": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "designation",
+        "unite",
+        "prix_unitaire",
+        "traitement",
+        "operation",
+        "cree_le",
+        "modifie_le"
+      ],
+      "type": "object"
+    },
+    "CopieProfil": {
+      "additionalProperties": false,
+      "description": "Le profil du compte (pays choisi) : ses clés éclairent celles de la copie.",
+      "properties": {
+        "code": {
+          "description": "Code du profil (clé).",
+          "type": "string"
+        },
+        "revision": {
+          "format": "int32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "code",
+        "revision"
+      ],
+      "type": "object"
+    },
+    "CopieRemise": {
+      "additionalProperties": false,
+      "description": "Une remise d'un document émis : par courriel (voie `courriel`, à `destinataire`), ou par un lien\nde consultation créé pour lui (voie `lien`, `destinataire` vide : story 5.7).",
+      "properties": {
+        "destinataire": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "remise_le": {
+          "type": "string"
+        },
+        "voie": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "voie",
+        "destinataire",
+        "remise_le"
+      ],
+      "type": "object"
+    },
+    "CopieReponse": {
+      "additionalProperties": false,
+      "description": "La réponse notée d'un devis émis.",
+      "properties": {
+        "adresse_code": {
+          "description": "L'adresse à laquelle le client a reçu son code, s'il a répondu par le lien.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notee_le": {
+          "type": "string"
+        },
+        "notee_par": {
+          "type": "string"
+        },
+        "reponse": {
+          "description": "`accepte` ou `refuse`.",
+          "type": "string"
+        },
+        "version_devis": {
+          "format": "int64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "reponse",
+        "notee_le",
+        "notee_par",
+        "adresse_code",
+        "version_devis"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "devis-factures.copie/v1/donnees.schema.json",
+  "$ref": "#/$defs/CopieDonnees",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "donnees.json — copie structurée des données d'un compte, format « devis-factures.copie », version 1"
+}

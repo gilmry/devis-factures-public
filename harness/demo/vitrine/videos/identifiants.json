@@ -1,0 +1,26 @@
+{
+  "slug": "identifiants",
+  "title": "Mes identifiants (FC-6) : les types que la règle de mon pays demande, sous leurs noms ; références bancaires si mon régime les demande (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné mon entreprise décrite, mon pays et mon régime choisis"
+    },
+    {
+      "t": 3,
+      "texte": "Quand j'ouvre « Mon entreprise »"
+    },
+    {
+      "t": 4,
+      "texte": "Alors les types d'identifiants du profil me sont proposés, sous leurs noms, avec leur caractère obligatoire"
+    },
+    {
+      "t": 5,
+      "texte": "Quand je saisis un identifiant et j'enregistre"
+    },
+    {
+      "t": 6,
+      "texte": "Alors il est enregistré une fois, et relu tel quel"
+    }
+  ]
+}

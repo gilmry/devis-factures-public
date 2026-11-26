@@ -1,0 +1,13 @@
+---
+// Modifier un client (story 3.3), et ses identifiants et qualités (story 3.4) : `/app/clients/modifier/?id=…`. Page protégée. Neuve.
+import Gabarit from '../../layouts/Gabarit.astro';
+import FormulaireClient from '../../composants/FormulaireClient.svelte';
+import IdentifiantsClient from '../../composants/IdentifiantsClient.svelte';
+import { modification } from '../../textes/clients';
+import '../../styles/fiches.css';
+---
+<Gabarit titre={modification.titre} protegee>
+  <h1>{modification.titre}</h1>
+  <FormulaireClient client:load mode="modifier" />
+  <IdentifiantsClient client:load />
+</Gabarit>

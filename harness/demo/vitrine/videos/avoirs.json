@@ -1,0 +1,34 @@
+{
+  "slug": "avoirs",
+  "title": "Corriger une facture émise par un avoir (FR-050, FR-051) : lignes et quantités, motif, avertissement, refus nommé, cloisonnement (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné une facture émise à « Awa Essai », deux lignes"
+    },
+    {
+      "t": 5,
+      "texte": "Quand j'ouvre la facture émise et je la corrige par un avoir"
+    },
+    {
+      "t": 7,
+      "texte": "Alors la page montre les lignes de la facture et ce qui reste à créditer de chacune"
+    },
+    {
+      "t": 8,
+      "texte": "Quand je demande plus que la facture, puis une quantité juste avec un motif"
+    },
+    {
+      "t": 9,
+      "texte": "Alors le refus est nommé, puis l'avoir s'ajoute aux avoirs de la facture, qui ne change pas"
+    },
+    {
+      "t": 11,
+      "texte": "Alors le fichier de l'avoir se télécharge, un PDF nommé par sa référence"
+    },
+    {
+      "t": 12,
+      "texte": "Alors un autre compte ne lit ni n'émet d'avoir sur ma facture (introuvable) ; un prix envoyé par l'écran est refusé"
+    }
+  ]
+}

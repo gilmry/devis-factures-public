@@ -1,0 +1,50 @@
+{
+  "slug": "annulation",
+  "title": "Annuler une facture émise par un avoir total (FR-053) : confirmation, paiements gardés, motif, facture inchangée dite « annulée », plus aucun paiement (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné une facture émise à « Awa Essai », déjà créditée d'une unité, qui a reçu un paiement"
+    },
+    {
+      "t": 3,
+      "texte": "Quand j'ouvre la facture et je demande son annulation"
+    },
+    {
+      "t": 5,
+      "texte": "Alors une confirmation est demandée, et je suis prévenu : ses paiements restent tels quels"
+    },
+    {
+      "t": 6,
+      "texte": "Quand je confirme sans motif, alors que la règle de mon pays l'exige"
+    },
+    {
+      "t": 7,
+      "texte": "Alors l'annulation est refusée, la cause nommée ; rien n'est émis"
+    },
+    {
+      "t": 8,
+      "texte": "Quand je donne le motif et je confirme"
+    },
+    {
+      "t": 10,
+      "texte": "Alors un avoir de tout le reste est émis ; la facture ne change pas, elle est dite « annulée »"
+    },
+    {
+      "t": 11,
+      "texte": "Alors ses paiements restent tels quels ; elle n'en reçoit plus, et ne s'annule pas deux fois"
+    },
+    {
+      "t": 12,
+      "texte": "Quand j'ouvre le suivi de mes factures"
+    },
+    {
+      "t": 14,
+      "texte": "Alors la facture y est montrée « annulée », sans reste dû"
+    },
+    {
+      "t": 15,
+      "texte": "Alors un autre compte n'annule pas ma facture (introuvable) ; rien ne la marque « annulée » sans avoir"
+    }
+  ]
+}

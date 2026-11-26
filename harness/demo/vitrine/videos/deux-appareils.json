@@ -1,0 +1,42 @@
+{
+  "slug": "deux-appareils",
+  "title": "Deux appareils, je choisis ma version (N2) : les deux versions entières, je garde la mienne ou celle en ligne (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné mon compte, une fiche client et un brouillon, ouverts sur deux appareils"
+    },
+    {
+      "t": 3,
+      "texte": "Quand la fiche est modifiée sur l'autre appareil pendant que je la modifie sur celui-ci"
+    },
+    {
+      "t": 5,
+      "texte": "Alors l'écran me montre les deux versions entières, la mienne et celle en ligne"
+    },
+    {
+      "t": 8,
+      "texte": "Quand je garde ma version"
+    },
+    {
+      "t": 9,
+      "texte": "Alors elle est enregistrée à partir de la version en ligne, et devient la version en ligne"
+    },
+    {
+      "t": 10,
+      "texte": "Quand un brouillon est modifié ailleurs, seules ses lignes diffèrent"
+    },
+    {
+      "t": 12,
+      "texte": "Alors je vois les deux versions, la différence des lignes marquée"
+    },
+    {
+      "t": 13,
+      "texte": "Quand je garde ma version"
+    },
+    {
+      "t": 15,
+      "texte": "Alors le brouillon en ligne est le mien"
+    }
+  ]
+}

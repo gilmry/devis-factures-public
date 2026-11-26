@@ -1,0 +1,19 @@
+# Application — cas d'usage, Rust pur : ne dépend que du domaine (et du cœur). Contrôles H1 et D1.
+[package]
+name = "application"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+domaine.workspace = true
+# Le cœur homologable (émission, profil), repris tel quel (S0.19) ; le port du catalogue des profils
+# (`coeur::profil::CatalogueProfils`, story 2.2).
+coeur.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
+# Story 6.3 : relire l'instantané d'une facture scellée dans les tests (déjà au workspace).
+serde_json.workspace = true
+# Catalogue des profils embarqués, livré et fixture, pour les tests seulement (story 2.2, émission).
+coeur-adaptateurs.workspace = true

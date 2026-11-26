@@ -1,0 +1,54 @@
+{
+  "slug": "suivi",
+  "title": "Suivre mes documents émis (FR-061) : type, référence, client figé, état ; filtre levé en un geste (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné trois devis envoyés à « Awa Essai » : l'un sans réponse, l'un accepté, l'un refusé"
+    },
+    {
+      "t": 3,
+      "texte": "Quand j'ouvre le suivi de mes documents émis"
+    },
+    {
+      "t": 5,
+      "texte": "Alors je vois chacun avec son type, sa référence, son client tel qu'il était à l'envoi et son état"
+    },
+    {
+      "t": 6,
+      "texte": "Quand je filtre les devis acceptés"
+    },
+    {
+      "t": 7,
+      "texte": "Alors seul le devis accepté reste, et le filtre se lève en un geste"
+    },
+    {
+      "t": 8,
+      "texte": "Quand j'arrive sur l'accueil"
+    },
+    {
+      "t": 10,
+      "texte": "Alors le devis sans réponse attend une action ; mes derniers documents émis sont là ; « nouveau devis » d'abord"
+    },
+    {
+      "t": 11,
+      "texte": "Quand le client accepte le devis qui attendait"
+    },
+    {
+      "t": 13,
+      "texte": "Alors rien n'attend plus"
+    },
+    {
+      "t": 14,
+      "texte": "Alors un filtre sans document le dit ; une ligne ouvre la fiche du devis"
+    },
+    {
+      "t": 16,
+      "texte": "Quand un autre compte ouvre son suivi"
+    },
+    {
+      "t": 18,
+      "texte": "Alors il ne voit aucun de mes documents"
+    }
+  ]
+}

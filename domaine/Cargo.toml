@@ -1,0 +1,11 @@
+# Domaine — Rust pur : bibliothèque standard seule (contrôles H1 et D1 de `verify`). Reprend le
+# cœur homologable (`coeur` : textes bornés, identifiants ; décision E12 de l'architecture v0.9),
+# et rien d'autre.
+[package]
+name = "domaine"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+coeur.workspace = true

@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Crochet pre-push (S0.14) — la même suite qu'en CI, sur le poste, avant chaque poussée : tous les
+# gates bloquants (`bash harness/ci.sh`), lancés par `harness/gate-lourd.sh` (un gate lourd à la
+# fois, bridé). Un gate rouge arrête la poussée (code ≠ 0).
+#
+# Repris de Carnet (`.githooks/pre-push`, commit 0599224c, licence MIT, AVIS-TIERS.md), adapté :
+# Carnet joue cinq gates sans navigateur et laisse e2e à la forge ; ici, la forge est payante et ne
+# joue la suite complète que sur la branche principale (AGENTS.md), donc le poste la joue entière.
+# Ajouts : la suite jouant l'arbre de travail, la poussée est refusée si l'arbre a des modifications
+# suivies non commitées, ou si ce qui part n'est pas HEAD ; une poussée qui ne fait que supprimer une
+# branche distante ne joue rien. Installation : `git config core.hooksPath .githooks`.
+# `git push --no-verify` contourne le crochet : la forge refuse quand même (son plancher, et la suite
+# complète sur la branche principale).
+set -uo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT" || exit 1
+ZERO=0000000000000000000000000000000000000000
+
+a_jouer=0
+while read -r _ref_locale sha_local _ref_distante _sha_distant; do
+  [ -n "${sha_local:-}" ] || continue
+  [ "$sha_local" = "$ZERO" ] && continue        # suppression d'une branche distante : rien à jouer
+  a_jouer=1
+  if [ "$sha_local" != "$(git rev-parse HEAD)" ]; then
+    echo "[pre-push] refusé : ce qui part (${sha_local:0:12}) n'est pas HEAD ; la suite joue l'arbre de travail." >&2
+    echo "[pre-push] poussez depuis la branche concernée, après l'avoir extraite." >&2
+    exit 1
+  fi
+done
+[ "$a_jouer" = 1 ] || { echo "[pre-push] rien à pousser que des suppressions : aucune suite jouée"; exit 0; }
+
+if ! git diff --quiet HEAD -- 2>/dev/null; then
+  echo "[pre-push] refusé : modifications suivies non commitées ; la suite jouerait autre chose que ce qui part." >&2
+  exit 1
+fi
+
+echo "[pre-push] suite complète : bash harness/gate-lourd.sh bash harness/ci.sh"
+bash harness/gate-lourd.sh bash harness/ci.sh || { echo "[pre-push] 🔴 un gate bloquant est rouge : poussée arrêtée" >&2; exit 1; }
+echo "[pre-push] 🟢 tous les gates bloquants sont verts"

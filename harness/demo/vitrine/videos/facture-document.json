@@ -1,0 +1,46 @@
+{
+  "slug": "facture-document",
+  "title": "Le document d'une facture émise : l'obtenir, l'imprimer, l'envoyer par courriel, par les voies du devis (FR-040 à FR-043, défaut N10) (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné mon entreprise décrite, mon pays et un régime choisis, une facture émise à un client qui a une adresse, un brouillon de facture"
+    },
+    {
+      "t": 5,
+      "texte": "Quand j'ouvre le brouillon de facture"
+    },
+    {
+      "t": 6,
+      "texte": "Alors il n'a pas de document à remettre : ni à l'écran, ni par le service"
+    },
+    {
+      "t": 7,
+      "texte": "Quand j'obtiens le document de la facture émise"
+    },
+    {
+      "t": 9,
+      "texte": "Alors c'est un PDF, nommé d'après sa référence, le même que celui du service, au bit près"
+    },
+    {
+      "t": 10,
+      "texte": "Quand j'imprime la facture"
+    },
+    {
+      "t": 12,
+      "texte": "Alors elle s'ouvre seule dans un nouvel onglet ; la fiche reste où elle était"
+    },
+    {
+      "t": 13,
+      "texte": "Quand j'envoie la facture au client par courriel"
+    },
+    {
+      "t": 14,
+      "texte": "Alors l'envoi est demandé et se lit, à l'adresse de la fiche du client"
+    },
+    {
+      "t": 15,
+      "texte": "Alors un autre compte n'obtient, n'envoie ni ne lit les envois de ma facture (introuvable)"
+    }
+  ]
+}

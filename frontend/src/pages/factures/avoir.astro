@@ -1,0 +1,12 @@
+---
+// Story 6.5 — corriger une facture émise par un avoir : `/app/factures/avoir/?id=…`. Page protégée. Neuve.
+import Gabarit from '../../layouts/Gabarit.astro';
+import NouvelAvoir from '../../composants/NouvelAvoir.svelte';
+import { nouvelAvoir } from '../../textes/factures';
+import '../../styles/fiches.css';
+import '../../styles/devis.css';
+---
+<Gabarit titre={nouvelAvoir.titre} protegee>
+  <h1>{nouvelAvoir.titre}</h1>
+  <NouvelAvoir client:load />
+</Gabarit>

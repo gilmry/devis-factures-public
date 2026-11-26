@@ -1,0 +1,14 @@
+---
+// Les sommes en jeu (story 7.3, FR-062) : `/app/suivi/sommes/`, le reste à encaisser et, à part, le
+// total dû des devis envoyés sans réponse, calculés par le service ; combien de documents sont laissés
+// de côté. Page protégée. Neuve.
+import Gabarit from '../../../layouts/Gabarit.astro';
+import SommesEnJeu from '../../../composants/SommesEnJeu.svelte';
+import { sommes } from '../../../textes/suivi';
+import '../../../styles/fiches.css';
+import '../../../styles/devis.css';
+---
+<Gabarit titre={sommes.titre} protegee>
+  <h1>{sommes.titre}</h1>
+  <SommesEnJeu client:load />
+</Gabarit>

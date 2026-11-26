@@ -1,0 +1,14 @@
+---
+// Mes documents émis (story 7.2) : `/app/suivi/`, chacun avec son type, sa référence, son client tel
+// que l'instantané le porte et son état ; filtre par type et par état (`?type=…&etat=…`), levé en un
+// geste. Page protégée. Neuve.
+import Gabarit from '../../layouts/Gabarit.astro';
+import Suivi from '../../composants/Suivi.svelte';
+import { suivi } from '../../textes/suivi';
+import '../../styles/fiches.css';
+import '../../styles/devis.css';
+---
+<Gabarit titre={suivi.titre} protegee>
+  <h1>{suivi.titre}</h1>
+  <Suivi client:load />
+</Gabarit>

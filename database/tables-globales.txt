@@ -1,0 +1,9 @@
+# Tables GLOBALES (S0.9, contrôle PRO1) : les seules sans propriétaire. Une ligne par table,
+# « nom : raison ». Toute autre table porte compte_id, sa clé étrangère et sa politique forcée.
+compte : la racine ; consultée par l'adresse avant de connaître le compte (connexion, inscription)
+session : consultée par l'empreinte du secret avant de connaître le compte ; empreintes et identifiants seuls
+jeton_lien : consultée par l'empreinte du secret avant de connaître le compte ; empreintes et identifiants seuls
+_sqlx_migrations : suivi des migrations, aucune donnée d'un compte
+lien_document : consultée par l'empreinte du jeton avant de connaître le compte (lien d'un devis remis au client, story 5.5 ; lien de consultation d'une facture ou d'un avoir, story 5.7) ; empreintes, identifiants, dates et compteur seuls, la lecture du document faite dans la transaction du propriétaire
+journal_effacement : survit au compte ; une ligne par document effacé à son échéance (identifiants, type, dates), aucun contenu ni donnée personnelle ; ni clé étrangère ni politique par compte possibles ; seule la tâche d'effacement y écrit (accès de plateforme, story 1.7, ADR-017 point 6)
+trace_extraction : survit au compte, effacement à l'échéance compris ; une ligne par extraction des documents conservés d'un compte fermé (identifiant du compte, moment, motif saisi par l'exploitant, date de la demande, empreintes de l'adresse de remise et de l'archive), aucune adresse en clair ni contenu ; ni clé étrangère ni politique par compte possibles ; seule la commande d'extraction y écrit (accès de plateforme, story 8.2, ADR-017 point 7), en ajout seul

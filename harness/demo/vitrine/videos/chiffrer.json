@@ -1,0 +1,58 @@
+{
+  "slug": "chiffrer",
+  "title": "Chiffrer un devis (FC-6, FC-11) : prix, remises et traitements selon la règle de mon pays ; montants indicatifs calculés par le service (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné mon entreprise décrite, mon pays et mon régime choisis"
+    },
+    {
+      "t": 3,
+      "texte": "Quand je prépare un devis de deux lignes, l'une avec un prix et une remise, l'autre sans prix"
+    },
+    {
+      "t": 5,
+      "texte": "Alors les traitements de taxe offerts à mon régime me sont proposés, sous leurs libellés"
+    },
+    {
+      "t": 6,
+      "texte": "Alors les prix se saisissent dans la monnaie de mon pays"
+    },
+    {
+      "t": 7,
+      "texte": "Quand je déclare, s'il y en a, une exclusion que la règle de mon pays permet, avec son motif"
+    },
+    {
+      "t": 8,
+      "texte": "Quand j'enregistre"
+    },
+    {
+      "t": 9,
+      "texte": "Alors le prix et la remise sont écrits par le service selon la règle de mon pays ; la ligne sans prix est « non renseignée »"
+    },
+    {
+      "t": 10,
+      "texte": "Alors les montants ne sont pas calculés : l'écran dit ce qui manque"
+    },
+    {
+      "t": 11,
+      "texte": "Quand je complète la seconde ligne et j'enregistre"
+    },
+    {
+      "t": 13,
+      "texte": "Alors le service rend les montants, l'écran les affiche tels quels, dits indicatifs"
+    },
+    {
+      "t": 14,
+      "texte": "Alors les prélèvements calculés paraissent chacun sur sa ligne, sous le libellé du profil ; celui que vise mon exclusion n'est pas calculé"
+    },
+    {
+      "t": 16,
+      "texte": "Quand je retire mon exclusion et je rattache un client dont la règle de mon pays prévoit une retenue"
+    },
+    {
+      "t": 18,
+      "texte": "Alors le prélèvement que l'exclusion retirait est de nouveau calculé et paraît sur sa ligne, puis le total dû ; le net à payer attendu paraît s'il y a une retenue, distinct du total dû"
+    }
+  ]
+}

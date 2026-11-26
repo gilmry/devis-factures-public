@@ -1,0 +1,66 @@
+{
+  "slug": "retirer",
+  "title": "Retirer un client (FR-027) : archivé s'il figure sur un devis, supprimé sinon ; un archivé se rétablit (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné deux clients : l'un figure sur un devis, l'autre sur aucun document"
+    },
+    {
+      "t": 3,
+      "texte": "Quand je retire le client qui figure sur un devis, et je confirme"
+    },
+    {
+      "t": 4,
+      "texte": "Alors il est archivé : l'écran le dit, sa fiche est en lecture seule"
+    },
+    {
+      "t": 5,
+      "texte": "Alors il n'est plus dans mes clients, il est dans « Clients archivés »"
+    },
+    {
+      "t": 7,
+      "texte": "Quand j'ouvre sa fiche depuis les archivés"
+    },
+    {
+      "t": 8,
+      "texte": "Alors un nouveau devis ne peut pas le prendre ; ni sa fiche, ni ses identifiants ne se modifient"
+    },
+    {
+      "t": 9,
+      "texte": "Quand je retire le client que rien ne cite"
+    },
+    {
+      "t": 11,
+      "texte": "Alors il est supprimé : l'écran le dit, sa fiche n'existe plus"
+    },
+    {
+      "t": 12,
+      "texte": "Quand un autre compte tente de retirer ou de rétablir mon client"
+    },
+    {
+      "t": 14,
+      "texte": "Alors il reçoit la réponse d'un client absent, et rien ne change"
+    },
+    {
+      "t": 15,
+      "texte": "Quand je rétablis le client archivé"
+    },
+    {
+      "t": 17,
+      "texte": "Alors il redevient un client courant, modifiable et rattachable"
+    },
+    {
+      "t": 18,
+      "texte": "Étant donné un brouillon gardé sur ce téléphone pour un client archivé depuis"
+    },
+    {
+      "t": 21,
+      "texte": "Quand le service est de nouveau joignable"
+    },
+    {
+      "t": 23,
+      "texte": "Alors le brouillon est refusé, avec le motif dit par le service, et n'est plus renvoyé"
+    }
+  ]
+}

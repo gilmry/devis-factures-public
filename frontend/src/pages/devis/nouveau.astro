@@ -1,0 +1,13 @@
+---
+// Nouveau devis (story 4.1) : un brouillon, avec ou sans client. Page protégée. Neuve.
+// Story 4.3 : elle sert sans réseau (un brouillon sans client, gardé sur l'appareil).
+import Gabarit from '../../layouts/Gabarit.astro';
+import BrouillonDevis from '../../composants/BrouillonDevis.svelte';
+import { nouveau } from '../../textes/devis';
+import '../../styles/fiches.css';
+import '../../styles/devis.css';
+---
+<Gabarit titre={nouveau.titre} protegee sansReseau>
+  <h1>{nouveau.titre}</h1>
+  <BrouillonDevis client:load />
+</Gabarit>

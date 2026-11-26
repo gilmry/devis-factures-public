@@ -1,0 +1,12 @@
+---
+// Une facture (story 6.2) : `/app/factures/fiche/?id=…`. Page protégée. Neuve.
+import Gabarit from '../../layouts/Gabarit.astro';
+import FicheFacture from '../../composants/FicheFacture.svelte';
+import { fiche } from '../../textes/factures';
+import '../../styles/fiches.css';
+import '../../styles/devis.css';
+---
+<Gabarit titre={fiche.titre} protegee>
+  <h1>{fiche.titre}</h1>
+  <FicheFacture client:load />
+</Gabarit>

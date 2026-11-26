@@ -1,0 +1,21 @@
+{
+  "colonnes": [
+    "type",
+    "reference",
+    "date_emission",
+    "document_origine",
+    "client",
+    "monnaie",
+    "decimales",
+    "total_hors_taxe",
+    "total_taxe",
+    "total_du",
+    "net_a_payer_attendu",
+    "etat_paiement",
+    "fichier",
+    "motif_absence_fichier"
+  ],
+  "fichier": "documents.csv",
+  "format": "devis-factures.export-comptable",
+  "version_format": 1
+}

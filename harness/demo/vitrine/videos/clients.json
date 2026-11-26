@@ -1,0 +1,70 @@
+{
+  "slug": "clients",
+  "title": "Mes clients (FC-1 et FC-2) : ajouter un client, le retrouver, ouvrir sa fiche, la corriger (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné que je suis connecté, sans aucun client"
+    },
+    {
+      "t": 4,
+      "texte": "Quand j'ouvre « Clients »"
+    },
+    {
+      "t": 5,
+      "texte": "Alors un message m'invite à ajouter mon premier client"
+    },
+    {
+      "t": 6,
+      "texte": "Quand je choisis « ajouter un client »"
+    },
+    {
+      "t": 7,
+      "texte": "Quand j'enregistre sans nom"
+    },
+    {
+      "t": 8,
+      "texte": "Alors rien n'est créé, et je suis prévenu que le nom est obligatoire"
+    },
+    {
+      "t": 9,
+      "texte": "Quand j'enregistre un client entreprise, avec son nom et son téléphone, en appuyant deux fois"
+    },
+    {
+      "t": 11,
+      "texte": "Alors sa fiche existe et je la vois"
+    },
+    {
+      "t": 12,
+      "texte": "Quand j'ajoute un second client, particulier, avec son seul nom"
+    },
+    {
+      "t": 13,
+      "texte": "Quand j'ouvre la liste de mes clients"
+    },
+    {
+      "t": 15,
+      "texte": "Alors je les vois tous, une seule fois chacun, rangés par nom, avec leur type et leur téléphone"
+    },
+    {
+      "t": 16,
+      "texte": "Quand j'ouvre un client"
+    },
+    {
+      "t": 17,
+      "texte": "Alors je vois toute sa fiche"
+    },
+    {
+      "t": 18,
+      "texte": "Quand je choisis « modifier la fiche »"
+    },
+    {
+      "t": 19,
+      "texte": "Quand je change le téléphone et j'enregistre"
+    },
+    {
+      "t": 20,
+      "texte": "Alors la fiche montre le nouveau téléphone"
+    }
+  ]
+}

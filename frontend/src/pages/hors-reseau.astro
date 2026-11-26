@@ -1,0 +1,12 @@
+---
+// Page « non gardée sur ce téléphone » (story S6) : le service worker la sert, sans réseau, pour une
+// adresse que la coquille ne garde pas. Elle ne porte aucune donnée ; en ligne, elle n'est jamais
+// servie à la place d'une autre.
+import Gabarit from '../layouts/Gabarit.astro';
+import { horsReseau } from '../textes/socle';
+---
+<Gabarit titre={horsReseau.nonGardee.titre}>
+  <h1>{horsReseau.nonGardee.titre}</h1>
+  <p id="page-non-gardee">{horsReseau.nonGardee.message}</p>
+  <p><a class="bouton" href="/app/">{horsReseau.nonGardee.retour}</a></p>
+</Gabarit>

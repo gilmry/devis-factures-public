@@ -1,0 +1,12 @@
+---
+// Story 6.8 — le registre des avoirs : `/app/factures/registre-avoirs/`. Page protégée. Neuve.
+import Gabarit from '../../layouts/Gabarit.astro';
+import RegistreAvoirs from '../../composants/RegistreAvoirs.svelte';
+import { registreAvoirs } from '../../textes/factures';
+import '../../styles/fiches.css';
+import '../../styles/devis.css';
+---
+<Gabarit titre={registreAvoirs.titre} protegee>
+  <h1>{registreAvoirs.titre}</h1>
+  <RegistreAvoirs client:load />
+</Gabarit>

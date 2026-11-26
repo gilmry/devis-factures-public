@@ -1,0 +1,62 @@
+{
+  "slug": "transformer",
+  "title": "Transformer un devis accepté en facture (FR-050) : même client, mêmes lignes, devis transformé une fois (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné un devis envoyé à « Awa Essai », accepté"
+    },
+    {
+      "t": 3,
+      "texte": "Quand j'ouvre la fiche du devis accepté et je le transforme en facture"
+    },
+    {
+      "t": 5,
+      "texte": "Alors la facture s'ouvre : même client, mêmes lignes, brouillon"
+    },
+    {
+      "t": 6,
+      "texte": "Alors le devis est « transformé en facture » et ne se transforme plus"
+    },
+    {
+      "t": 8,
+      "texte": "Alors un autre compte ne transforme pas ce devis (introuvable)"
+    },
+    {
+      "t": 10,
+      "texte": "Quand j'ouvre la facture et je demande à l'émettre"
+    },
+    {
+      "t": 12,
+      "texte": "Alors le service me montre d'abord l'avertissement que mon pays exige, sans rien émettre"
+    },
+    {
+      "t": 13,
+      "texte": "Quand je confirme l'émission"
+    },
+    {
+      "t": 14,
+      "texte": "Alors la facture est émise : sa référence, sa date, son contenu figé ; elle ne se modifie plus"
+    },
+    {
+      "t": 15,
+      "texte": "Quand je la marque envoyée"
+    },
+    {
+      "t": 17,
+      "texte": "Alors elle est « envoyée », et un autre compte ne l'émet ni ne la marque (introuvable)"
+    },
+    {
+      "t": 18,
+      "texte": "Quand je rouvre le devis transformé"
+    },
+    {
+      "t": 19,
+      "texte": "Alors son document se fabrique toujours ; son lien ne se demande plus, comme celui d'un devis accepté ; je peux le refaire"
+    },
+    {
+      "t": 21,
+      "texte": "Alors la facture émise n'est ni rendue, ni envoyée, ni refaite par les adresses d'un devis (introuvable)"
+    }
+  ]
+}

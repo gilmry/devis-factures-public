@@ -1,0 +1,106 @@
+{
+  "slug": "documents",
+  "title": "Le document d'un devis envoyé : l'obtenir, l'imprimer, le partager, l'envoyer par courriel (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné mon entreprise décrite, mon pays et un régime choisis, deux clients (l'un avec une adresse, l'autre sans), trois devis"
+    },
+    {
+      "t": 3,
+      "texte": "Quand j'ouvre un brouillon"
+    },
+    {
+      "t": 5,
+      "texte": "Alors il n'a pas de document à remettre : ni à l'écran, ni par le service"
+    },
+    {
+      "t": 6,
+      "texte": "Quand j'obtiens le document du devis envoyé"
+    },
+    {
+      "t": 8,
+      "texte": "Alors c'est un PDF, nommé d'après sa référence, le même que celui du service, au bit près"
+    },
+    {
+      "t": 9,
+      "texte": "Quand j'imprime le document"
+    },
+    {
+      "t": 10,
+      "texte": "Alors il s'ouvre seul dans un nouvel onglet ; la fiche reste où elle était"
+    },
+    {
+      "t": 11,
+      "texte": "Quand j'imprime alors que le navigateur bloque les nouveaux onglets"
+    },
+    {
+      "t": 12,
+      "texte": "Alors l'écran le dit, et propose d'obtenir le fichier"
+    },
+    {
+      "t": 13,
+      "texte": "Quand je partage le fichier depuis un téléphone qui sait partager un fichier"
+    },
+    {
+      "t": 15,
+      "texte": "Alors le partage reçoit le fichier du devis, seul, sans lien"
+    },
+    {
+      "t": 16,
+      "texte": "Quand je referme le partage sans rien choisir"
+    },
+    {
+      "t": 18,
+      "texte": "Alors aucune erreur, aucun « transmis »"
+    },
+    {
+      "t": 19,
+      "texte": "Quand je partage le fichier depuis un navigateur qui ne sait pas partager un fichier"
+    },
+    {
+      "t": 20,
+      "texte": "Alors le fichier est enregistré, et l'écran le dit"
+    },
+    {
+      "t": 21,
+      "texte": "Quand j'envoie le devis au client par courriel"
+    },
+    {
+      "t": 22,
+      "texte": "Alors l'envoi est demandé, à l'adresse de la fiche ; il se voit, avec son état"
+    },
+    {
+      "t": 24,
+      "texte": "Quand un envoi est parti tard le soir, et je relis les envois"
+    },
+    {
+      "t": 25,
+      "texte": "Alors l'écran dit le jour de l'envoi, sans heure"
+    },
+    {
+      "t": 26,
+      "texte": "Quand j'envoie par courriel sans réseau"
+    },
+    {
+      "t": 27,
+      "texte": "Alors l'écran dit que rien n'est parti ; le réseau revenu, rien n'est envoyé de plus"
+    },
+    {
+      "t": 29,
+      "texte": "Quand j'envoie par courriel un devis dont le client n'a pas d'adresse"
+    },
+    {
+      "t": 33,
+      "texte": "Alors rien ne part ; l'écran m'invite à renseigner l'adresse sur la fiche du client"
+    },
+    {
+      "t": 34,
+      "texte": "Quand un autre compte demande le document, ou l'envoi, de mon devis"
+    },
+    {
+      "t": 36,
+      "texte": "Alors il reçoit la réponse d'un devis absent"
+    }
+  ]
+}

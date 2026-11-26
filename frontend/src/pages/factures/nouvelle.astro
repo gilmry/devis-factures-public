@@ -1,0 +1,16 @@
+---
+// Nouvelle facture (story 6.2) : un brouillon de facture, sans devis, avec ou sans client ; l'écran
+// du brouillon de devis, l'échéance à la place de la validité. Page protégée. Neuve.
+import Gabarit from '../../layouts/Gabarit.astro';
+import BrouillonDevis from '../../composants/BrouillonDevis.svelte';
+// Story 6.9 : choisir plutôt une facture d'acompte (montré seulement si le pays le propose).
+import DemanderAcompte from '../../composants/DemanderAcompte.svelte';
+import { nouvelle } from '../../textes/factures';
+import '../../styles/fiches.css';
+import '../../styles/devis.css';
+---
+<Gabarit titre={nouvelle.titre} protegee>
+  <h1>{nouvelle.titre}</h1>
+  <DemanderAcompte client:load />
+  <BrouillonDevis client:load sorte="facture" />
+</Gabarit>

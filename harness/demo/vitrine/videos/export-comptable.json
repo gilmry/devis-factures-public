@@ -1,0 +1,54 @@
+{
+  "slug": "export-comptable",
+  "title": "Exporter les factures d'une période pour son comptable (FR-063) : période, archive relue hors du service, refus nommé, rien d'un autre compte (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné deux factures émises aujourd'hui (l'une payée en partie, l'autre corrigée par un avoir), et un brouillon de devis"
+    },
+    {
+      "t": 3,
+      "texte": "Quand depuis « Mes factures », j'ouvre « Export pour le comptable »"
+    },
+    {
+      "t": 5,
+      "texte": "Alors la page propose une période (le mois précédent, entier) et dit la règle des montants"
+    },
+    {
+      "t": 8,
+      "texte": "Quand je choisis la journée d'aujourd'hui et je demande l'export"
+    },
+    {
+      "t": 9,
+      "texte": "Alors l'archive est complète et relisible hors du service : une ligne par facture et par avoir, chacune avec son fichier"
+    },
+    {
+      "t": 10,
+      "texte": "Alors l'état de paiement est celui d'aujourd'hui ; l'avoir nomme sa facture ; le nom du client est neutralisé"
+    },
+    {
+      "t": 11,
+      "texte": "Quand je demande une période de 367 jours, puis une période à l'envers"
+    },
+    {
+      "t": 12,
+      "texte": "Alors l'export est refusé, la cause nommée ; 366 jours d'une année bissextile sont acceptés, et rendent un export vide"
+    },
+    {
+      "t": 13,
+      "texte": "Alors l'export d'un autre compte, sur la même journée, ne porte rien du mien"
+    },
+    {
+      "t": 16,
+      "texte": "Alors sans session, aucun export n'est rendu ; l'export ne s'écrit pas (lecture seule)"
+    },
+    {
+      "t": 17,
+      "texte": "Quand le réseau coupe pendant le téléchargement"
+    },
+    {
+      "t": 18,
+      "texte": "Alors l'export est dit « pas complet », jamais « prêt »"
+    }
+  ]
+}

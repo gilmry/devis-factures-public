@@ -1,0 +1,58 @@
+{
+  "slug": "envoyer",
+  "title": "Envoyer un devis (FC-6) : ce qui manque est listé ; envoyé, il reçoit sa référence et ne se modifie plus (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné mon entreprise décrite, mon pays et un régime choisis, un client"
+    },
+    {
+      "t": 3,
+      "texte": "Quand j'envoie un brouillon sans ligne"
+    },
+    {
+      "t": 4,
+      "texte": "Alors c'est refusé, avec la liste de ce qui manque ; rien n'est envoyé"
+    },
+    {
+      "t": 5,
+      "texte": "Quand je complète le brouillon (une ligne, son prix, son traitement) et je l'envoie"
+    },
+    {
+      "t": 7,
+      "texte": "Alors il passe à « envoyé », reçoit sa référence ; ses montants sont ceux de l'envoi"
+    },
+    {
+      "t": 8,
+      "texte": "Alors il ne se modifie plus et ne se supprime plus : ni à l'écran, ni par le service"
+    },
+    {
+      "t": 10,
+      "texte": "Alors la liste de mes devis le dit envoyé, avec sa référence"
+    },
+    {
+      "t": 11,
+      "texte": "Quand le client accepte, et je le note depuis la fiche"
+    },
+    {
+      "t": 13,
+      "texte": "Alors le devis passe à « accepté », la réponse est notée ; elle ne change plus"
+    },
+    {
+      "t": 14,
+      "texte": "Quand j'annule un devis envoyé par erreur, et je confirme"
+    },
+    {
+      "t": 16,
+      "texte": "Alors il est « annulé », toujours lisible, sa référence gardée"
+    },
+    {
+      "t": 17,
+      "texte": "Quand un autre compte tente d'envoyer, de lire ou de modifier mon devis"
+    },
+    {
+      "t": 20,
+      "texte": "Alors il reçoit la réponse d'un devis absent"
+    }
+  ]
+}

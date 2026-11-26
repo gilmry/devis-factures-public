@@ -1,0 +1,66 @@
+{
+  "slug": "refaire",
+  "title": "Refaire un devis à partir d'un ancien (FC-2, 360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné mon entreprise décrite, un régime qui offre un traitement, un client, un devis envoyé"
+    },
+    {
+      "t": 3,
+      "texte": "Quand je refais ce devis depuis sa fiche"
+    },
+    {
+      "t": 5,
+      "texte": "Alors un nouveau brouillon s'ouvre : mêmes lignes et notes, sans client ni validité, sans référence ; ses montants sont ceux du jour"
+    },
+    {
+      "t": 6,
+      "texte": "Alors le devis d'origine ne change pas"
+    },
+    {
+      "t": 7,
+      "texte": "Quand je rattache un client au nouveau brouillon"
+    },
+    {
+      "t": 9,
+      "texte": "Alors il a son client et ses montants, calculés selon la règle du jour"
+    },
+    {
+      "t": 10,
+      "texte": "Quand je passe à un régime qui n'offre plus le traitement de la ligne, et je refais le devis envoyé"
+    },
+    {
+      "t": 12,
+      "texte": "Alors le nouveau brouillon dit ce qui n'a pas été repris ; la ligne n'a plus ce traitement"
+    },
+    {
+      "t": 13,
+      "texte": "Alors rouvert, le brouillon ne répète pas l'avertissement"
+    },
+    {
+      "t": 14,
+      "texte": "Quand la même demande arrive deux fois (double appui, réponse perdue)"
+    },
+    {
+      "t": 15,
+      "texte": "Alors un seul brouillon de plus"
+    },
+    {
+      "t": 16,
+      "texte": "Quand un autre compte demande à refaire mon devis"
+    },
+    {
+      "t": 19,
+      "texte": "Alors le service répond qu'il n'existe pas, et rien n'est écrit chez lui"
+    },
+    {
+      "t": 20,
+      "texte": "Quand je n'ai plus de réseau, sur la fiche d'un devis"
+    },
+    {
+      "t": 21,
+      "texte": "Alors refaire un devis n'est pas proposé : il se fait en ligne"
+    }
+  ]
+}

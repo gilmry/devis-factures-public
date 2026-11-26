@@ -1,0 +1,11 @@
+# Exceptions à la liste des termes interdits (story 6.14) : des LOCUTIONS qui disent l'absence de
+# certification, ou l'obligation du pays, jamais l'affirmation que le service ou le document l'est.
+# Le contrôle porte sur l'affirmation, pas sur le mot nié : chaque locution (texte plié, comme la
+# liste) est retirée du texte avant la recherche. Liste du produit, « à valider » (R1).
+non certifie
+non certifiee
+non certifies
+non certifiees
+n'est pas une facture certifiee
+doit delivrer une facture certifiee
+ni homologue

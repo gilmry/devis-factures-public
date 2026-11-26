@@ -1,0 +1,12 @@
+---
+// Story 7.5 — l'export d'une période pour son comptable : `/app/factures/export-comptable/`. Page protégée. Neuve.
+import Gabarit from '../../layouts/Gabarit.astro';
+import ExportComptable from '../../composants/ExportComptable.svelte';
+import { exportComptable } from '../../textes/factures';
+import '../../styles/fiches.css';
+import '../../styles/devis.css';
+---
+<Gabarit titre={exportComptable.titre} protegee>
+  <h1>{exportComptable.titre}</h1>
+  <ExportComptable client:load />
+</Gabarit>

@@ -1,0 +1,12 @@
+---
+// Choisir mon mot de passe (story 1.1) : la page du lien de confirmation (`/app/confirmer/#<jeton>`).
+// Repris de Carnet (frontend/src/pages/activer.astro, commit 0599224c, licence MIT, AVIS-TIERS.md),
+// adapté : textes au catalogue, îlot de confirmation de l'adresse au lieu de l'activation d'un invité.
+import Gabarit from '../layouts/Gabarit.astro';
+import Confirmation from '../composants/Confirmation.svelte';
+import { confirmation } from '../textes/identite';
+---
+<Gabarit titre={confirmation.titre} publique>
+  <h1>{confirmation.titre}</h1>
+  <Confirmation client:load />
+</Gabarit>

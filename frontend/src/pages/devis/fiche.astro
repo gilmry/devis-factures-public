@@ -1,0 +1,13 @@
+---
+// Un devis (story 4.1) : `/app/devis/fiche/?id=…` (l'identifiant passe dans l'adresse, aucun
+// routage côté serveur). Page protégée. Neuve.
+import Gabarit from '../../layouts/Gabarit.astro';
+import FicheDevis from '../../composants/FicheDevis.svelte';
+import { fiche } from '../../textes/devis';
+import '../../styles/fiches.css';
+import '../../styles/devis.css';
+---
+<Gabarit titre={fiche.titre} protegee>
+  <h1>{fiche.titre}</h1>
+  <FicheDevis client:load />
+</Gabarit>

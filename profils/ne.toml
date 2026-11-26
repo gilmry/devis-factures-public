@@ -1,0 +1,1420 @@
+# Profil du Niger (ADR-016, point 10 ; forme d'une valeur et correspondance « État » : point 5).
+#
+# Écrit par S0.15, cellule « État » par cellule, d'après la table de correspondance du point 5 :
+# chaque valeur nomme dans `etat_adr` le ou les fragments de cette table qui lui donnent son
+# origine, sa confiance, sa nature de source et sa date. Sources : 06 (« 06 § n ») et complément
+# (« compl. n.m ») ; le complément prime. Recherche documentaire, NON VALIDÉE par un comptable ni
+# un juriste. Une valeur non vérifiée est « non renseignée » : elle ne s'affiche ni ne se calcule.
+#
+# Un profil publié ne se réécrit pas : toute modification monte `revision` (contrôlé par verify).
+# Révision 3 (S3V2-E19, S4V1-E7) : `regimes` (absent = tous) sur les références bancaires (P5) et
+# sur deux mentions de l'arrêté n° 000155 (P7), aux seuls régimes qui facturent la taxe : sous le
+# forfait, ni « total hors TVA » ni « taux et montant de la taxe » (art. 832-c ; G8).
+# Révision 4 (E89, décision du pilote, défaut réversible) : « le cas échéant « exonéré » » vise une
+# opération exonérée d'un assujetti (arrêté n° 000155, art. 2 ; compl. 3.1) : réservée elle aussi aux
+# régimes qui facturent la taxe.
+# Révision 5 (story 6.6, écart S10V1-E2) : clé nouvelle du socle P10 `moyens_de_paiement`, liste du
+# produit (à valider, R1) ; la condition « espèces » du timbre de quittance (P9) en cite une clé.
+# La part d'exploitation (E1) n'est pas ici : fichier `ne.exploitation.toml`, story S0.21.
+
+[profil]
+code = "NE"
+nom = "Niger"
+revision = 5
+
+# ------------------------------------------------------------------ P1 — Monnaie
+
+[[valeurs]]
+parametre = "P1"
+cle = "monnaie"
+valeur = { code = "XOF", numerique = 952, decimales = 0 }
+origine = "source"
+source = "06 § 1"
+confiance = "etabli"
+nature_source = "norme"
+constatee_au = "2026-09-17"
+etat_adr = ["établi (ISO 4217 du 17/09/2026)"]
+
+[[valeurs]]
+parametre = "P1"
+cle = "affichage"
+valeur = { sigle = "F CFA", place = "apres", separateur_milliers = "espace" }
+origine = "choix"
+decide_par = "ADR-016, point 10"
+reserve = "usage constaté, pas une norme (06 § 1) ; choix entre les deux formes relevées"
+etat_adr = ["usage constaté, pas une norme ; [Choix]"]
+
+[[valeurs]]
+parametre = "P1"
+cle = "monnaie_de_facturation"
+valeur = { texte = "Facture en F CFA ; une autre monnaie seulement si justifiée, avec contre-valeur en F CFA et commentaire du taux de change" }
+origine = "source"
+source = "compl. 2.1 (circulaire n° 0001 du 7 janv. 2022, III)"
+confiance = "etabli"
+nature_source = "texte_anterieur"
+reserve = "maintien sous le code 2026 non confirmé"
+texte_du = "2022-01-07"
+constatee_au = "2026-11-18"
+etat_adr = ["texte antérieur"]
+
+[[valeurs]]
+parametre = "P1"
+cle = "autre_monnaie"
+valeur = { texte = "Autre monnaie que le F CFA, avec contre-valeur" }
+origine = "source"
+source = "compl. 2.1 (circulaire n° 0001 du 7 janv. 2022, III)"
+confiance = "etabli"
+nature_source = "texte_anterieur"
+reserve = "maintien sous le code 2026 non confirmé ; non proposée en première version"
+texte_du = "2022-01-07"
+constatee_au = "2026-11-18"
+propose = "non"
+etat_adr = ["texte antérieur"]
+
+[[valeurs]]
+parametre = "P1"
+cle = "plus_petite_piece"
+valeur = { texte = "Plus petite pièce en circulation" }
+origine = "source"
+source = "06 § 1"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné"]
+
+# ------------------------------------------------------------------ P2 — Arrondi
+
+[[valeurs]]
+parametre = "P2"
+cle = "niveau"
+valeur = { niveau = "ligne", texte = "au franc, par ligne ; montants entiers transmis au module" }
+origine = "source"
+source = "compl. 2.1 (circulaire n° 0001, II)"
+confiance = "etabli"
+nature_source = "texte_anterieur"
+reserve = "maintien sous le code 2026 non confirmé"
+texte_du = "2022-01-07"
+constatee_au = "2026-11-18"
+etat_adr = ["texte antérieur"]
+
+[[valeurs]]
+parametre = "P2"
+cle = "unite"
+valeur = { unite = "unite_mineure", texte = "au franc" }
+origine = "source"
+source = "compl. 2.1 (circulaire n° 0001, II)"
+confiance = "etabli"
+nature_source = "texte_anterieur"
+reserve = "maintien sous le code 2026 non confirmé"
+texte_du = "2022-01-07"
+constatee_au = "2026-11-18"
+etat_adr = ["texte antérieur"]
+
+[[valeurs]]
+parametre = "P2"
+cle = "base_taxe"
+valeur = { base = "total_du_traitement", texte = "le total hors taxe du groupe (et non chaque ligne)" }
+origine = "source"
+source = "compl. 2.1 (exemple de la circulaire n° 0001)"
+confiance = "recoupe"
+nature_source = "referentiel"
+reserve = "un exemple, pas une règle écrite"
+constatee_au = "2026-11-18"
+etat_adr = ["recoupé (un exemple, pas une règle écrite)"]
+
+[[valeurs]]
+parametre = "P2"
+cle = "mode"
+valeur = { texte = "au plus proche ou troncature" }
+origine = "source"
+source = "compl. 2.1, 2.2"
+confiance = "non_renseigne"
+nature_source = "texte_anterieur"
+reserve = "l'exemple officiel ne départage pas pour la taxe (question R7)"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné, à valider", "P2 « mode »"]
+
+[[valeurs]]
+parametre = "P2"
+cle = "mode"
+valeur = { mode = "au_plus_proche_demie_loin_de_zero" }
+origine = "defaut_du_socle"
+decide_par = "ADR-016, point 4"
+etat_adr = ["P2 « mode »"]
+
+[[valeurs]]
+parametre = "P2"
+cle = "arrondi_especes"
+valeur = { texte = "aucun arrondi de paiement" }
+origine = "source"
+source = "06 § 2"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+reserve = "aucun arrondi de paiement"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné"]
+
+# ------------------------------------------------------------------ P3 — Régimes de l'émetteur
+
+[[valeurs]]
+parametre = "P3"
+cle = "regime"
+id = "reel_normal"
+valeur = { nom = "Réel normal", facture_taxe = true, article = "art. 118 ; art. 321" }
+origine = "source"
+source = "compl. 1.2"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P3"
+cle = "regime"
+id = "reel_simplifie"
+valeur = { nom = "Réel simplifié", facture_taxe = true, article = "art. 119 ; art. 321" }
+origine = "source"
+source = "compl. 1.2"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P3"
+cle = "regime"
+id = "forfait"
+valeur = { nom = "Régime du forfait", synonymes = ["impôt synthétique"], facture_taxe = false, article = "art. 120 ; art. 121 à 133 (forfaits sectoriels compris, art. 123 à 129)" }
+origine = "source"
+source = "compl. 1.2, 6.1 n° 4 et 5"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P3"
+cle = "interdiction"
+id = "forfait"
+valeur = { regime = "forfait", interdit = ["ligne_de_taxe", "taux_de_taxe", "montant_de_taxe", "mention_de_la_taxe"] }
+origine = "source"
+source = "compl. 1.2, 3.1 (art. 808-2-i, 832-c : délit)"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat_adr = ["interdiction : 2026"]
+
+[[valeurs]]
+parametre = "P3"
+cle = "traitement_impose"
+id = "forfait"
+valeur = { regime = "forfait", traitement = "forfait" }
+origine = "source"
+source = "compl. 2.1 (guide des éditeurs, p. 23)"
+confiance = "recoupe"
+nature_source = "support"
+reserve = "guide ou formulaire de l'administration, non normatif"
+constatee_au = "2026-11-18"
+etat_adr = ["groupe H : support"]
+
+[[valeurs]]
+parametre = "P3"
+cle = "astreinte_factures"
+id = "forfait"
+valeur = { texte = "Le forfait est astreint à la délivrance de factures" }
+origine = "source"
+source = "compl. 1.2 (art. 132)"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P3"
+cle = "mention_sans_taxe"
+valeur = { mention = "aucune", texte = "aucune formule imposée : rien ne s'imprime" }
+origine = "source"
+source = "compl. 3.1"
+confiance = "etabli"
+nature_source = "texte_2026"
+reserve = "absence dans les textes lus"
+constatee_au = "2026-11-18"
+etat_adr = ["aucune formule imposée"]
+
+# ------------------------------------------------------------------ P4 — Taxe sur la valeur ajoutée
+
+[[valeurs]]
+parametre = "P4"
+cle = "traitement"
+id = "normal"
+valeur = { libelle = "Taux normal", taux = "19", facture_taxe = true }
+origine = "source"
+source = "compl. 1.2 (art. 336)"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+propose = "oui"
+etat_adr = ["taux : 2026"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "code_dispositif"
+id = "normal"
+valeur = { code = "B" }
+origine = "source"
+source = "compl. 2.1 (formulaire d'homologation)"
+confiance = "recoupe"
+nature_source = "support"
+reserve = "guide ou formulaire de l'administration, non normatif"
+constatee_au = "2026-11-18"
+etat_adr = ["groupe : support"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "traitement"
+id = "reduit_10"
+valeur = { libelle = "Taux réduit", taux = "10", facture_taxe = true, champ = "transport terrestre de personnes et de marchandises ; hébergement et restauration" }
+origine = "source"
+source = "compl. 1.2 (art. 336)"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+propose = "oui"
+etat_adr = ["taux : 2026"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "code_dispositif"
+id = "reduit_10"
+valeur = { code = "C" }
+origine = "source"
+source = "compl. 2.1 (formulaire d'homologation)"
+confiance = "recoupe"
+nature_source = "support"
+reserve = "guide ou formulaire de l'administration, non normatif"
+constatee_au = "2026-11-18"
+etat_adr = ["groupe : support"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "traitement"
+id = "reduit_5"
+valeur = { libelle = "Taux réduit", taux = "5", facture_taxe = true, champ = "sucre ; huile alimentaire ; aliments pour animaux d'élevage ; lait manufacturé ; farines (le matériel informatique d'enseignement n'y figure plus)" }
+origine = "source"
+source = "compl. 1.2 (art. 336) ; compl. 1.4"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+propose = "oui"
+etat_adr = ["taux : 2026"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "code_dispositif"
+id = "reduit_5"
+valeur = { code = "D" }
+origine = "source"
+source = "compl. 2.1 (formulaire d'homologation)"
+confiance = "recoupe"
+nature_source = "support"
+reserve = "guide ou formulaire de l'administration, non normatif"
+constatee_au = "2026-11-18"
+etat_adr = ["groupe : support"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "traitement"
+id = "exonere"
+valeur = { libelle = "Exonéré", facture_taxe = true, exonere = true, mention = "exonéré" }
+origine = "source"
+source = "compl. 3.1 (arrêté n° 000155, art. 2)"
+confiance = "etabli"
+nature_source = "texte_2026"
+texte_du = "2026-05-04"
+constatee_au = "2026-11-18"
+propose = "oui"
+etat_adr = ["mention : 2026"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "liste_exonerations"
+id = "exonere"
+valeur = { texte = "liste des exonérations de l'art. 322 (06 § 4)" }
+origine = "source"
+source = "06 § 4 (art. 322, rectifié en août 2026)"
+confiance = "etabli"
+nature_source = "referentiel"
+reserve = "rectificative d'août 2026 non intégrée"
+constatee_au = "2026-11-18"
+etat_adr = ["liste : celle du 06 (la rectificative n'est pas dans l'édition lue)"]
+
+# Le groupe A de l'exonération n'a pas d'état nommé dans la ligne du point 10 (« mention : 2026 ;
+# liste : celle du 06 ») : il n'entre pas, faute de confiance lue (écart V2-E10).
+[[valeurs]]
+parametre = "P4"
+cle = "code_dispositif"
+id = "exonere"
+valeur = { code = "A" }
+origine = "source"
+source = "compl. 2.1"
+confiance = "non_renseigne"
+nature_source = "support"
+reserve = "état du groupe non nommé par la ligne du point 10 de l'ADR-016"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "traitement"
+id = "exportation"
+valeur = { libelle = "Exportation", facture_taxe = true, exonere = true, texte = "exonérée avec droit à déduction" }
+origine = "source"
+source = "06 § 4 ; compl. 1.1 (art. 322, 337-339)"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+propose = "oui"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "code_dispositif"
+id = "exportation"
+valeur = { code = "F" }
+origine = "source"
+source = "compl. 2.1"
+confiance = "etabli"
+nature_source = "texte_2026"
+reserve = "l'état de la ligne (2026) vaut pour le groupe, qui vient du compl. 2.1"
+constatee_au = "2026-11-18"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "traitement"
+id = "forfait"
+valeur = { libelle = "Forfait", facture_taxe = false, texte = "sans taxe ; seul traitement du régime du forfait (P3)" }
+origine = "source"
+source = "compl. 2.1"
+confiance = "recoupe"
+nature_source = "support"
+reserve = "guide ou formulaire de l'administration, non normatif"
+constatee_au = "2026-11-18"
+propose = "oui"
+etat_adr = ["support"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "code_dispositif"
+id = "forfait"
+valeur = { code = "H" }
+origine = "source"
+source = "compl. 2.1"
+confiance = "recoupe"
+nature_source = "support"
+reserve = "guide ou formulaire de l'administration, non normatif"
+constatee_au = "2026-11-18"
+etat_adr = ["support"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "traitement"
+id = "derogatoire"
+valeur = { libelle = "Régime dérogatoire", code = "G" }
+origine = "source"
+source = "compl. 2.1"
+confiance = "recoupe"
+nature_source = "support"
+reserve = "guide ou formulaire de l'administration, non normatif ; traitement dans le système non établi"
+constatee_au = "2026-11-18"
+propose = "non"
+etat_adr = ["déclarés, non proposés", "support"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "traitement"
+id = "consignation_emballage"
+valeur = { libelle = "Consignation d'emballage", code = "I" }
+origine = "source"
+source = "compl. 2.1"
+confiance = "recoupe"
+nature_source = "support"
+reserve = "guide ou formulaire de l'administration, non normatif ; traitement dans le système non établi"
+constatee_au = "2026-11-18"
+propose = "non"
+etat_adr = ["déclarés, non proposés", "support"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "traitement"
+id = "depots"
+valeur = { libelle = "Dépôts", code = "J" }
+origine = "source"
+source = "compl. 2.1"
+confiance = "recoupe"
+nature_source = "support"
+reserve = "guide ou formulaire de l'administration, non normatif ; traitement dans le système non établi"
+constatee_au = "2026-11-18"
+propose = "non"
+etat_adr = ["déclarés, non proposés", "support"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "traitement"
+id = "debours"
+valeur = { libelle = "Débours", code = "K" }
+origine = "source"
+source = "compl. 2.1"
+confiance = "recoupe"
+nature_source = "support"
+reserve = "guide ou formulaire de l'administration, non normatif ; circulaire n° 66 de 2025 non lue (compl. 2.2)"
+constatee_au = "2026-11-18"
+propose = "non"
+etat_adr = ["déclarés, non proposés", "support"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "exigibilite"
+valeur = { texte = "biens à la livraison ; services à l'accomplissement ; travaux à l'achèvement ou par tranches ; acomptes au versement ; État et collectivités : au paiement par le Trésor. Aucune mention à porter" }
+origine = "source"
+source = "compl. 1.2 (art. 332-334) ; 06 § 4 (mention)"
+confiance = "etabli"
+nature_source = "texte_2026"
+constatee_au = "2026-11-18"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "facture_muette"
+valeur = { texte = "Facture muette sur la TVA : réputée toutes taxes comprises (sauf prestataire établi hors du Niger)" }
+origine = "source"
+source = "compl. 1.2, 3.1 (art. 367)"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "mention_ht_ou_ttc"
+valeur = { texte = "Pour un régime qui facture la taxe, le document dit toujours hors taxe ou toutes taxes" }
+origine = "choix"
+decide_par = "ADR-016, point 10"
+reserve = "lecture de l'Architecte, à valider (compl. 6.1 n° 1)"
+etat_adr = ["la seconde phrase est une lecture, à valider"]
+
+# ------------------------------------------------------------------ P5 — Identifiants de l'émetteur
+
+[[valeurs]]
+parametre = "P5"
+cle = "identifiant"
+id = "nif"
+valeur = { nom = "NIF", texte = "sur les factures et sur tout document professionnel remis à des tiers, devis compris" }
+origine = "source"
+source = "compl. 1.2 (art. 776, 818)"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P5"
+cle = "identifiant"
+id = "rccm"
+valeur = { nom = "Numéro et lieu d'immatriculation au RCCM, ou numéro d'inscription à un ordre, une chambre professionnelle ou un organisme" }
+origine = "source"
+source = "compl. 2.1 (arrêté n° 000155)"
+confiance = "etabli"
+nature_source = "texte_2026"
+texte_du = "2026-05-04"
+constatee_au = "2026-11-18"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P5"
+cle = "fondement_identifiant"
+id = "rccm"
+valeur = { texte = "immatriculation au RCCM (droit OHADA)" }
+origine = "source"
+source = "06 § 13.2"
+confiance = "etabli"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["RCCM : établi (droit OHADA)"]
+
+[[valeurs]]
+parametre = "P5"
+cle = "identifiant"
+id = "declaration_activite"
+valeur = { nom = "Numéro de déclaration d'activité", mention = "Entreprenant dispensé d'immatriculation" }
+origine = "source"
+source = "06 § 13.2"
+confiance = "etabli"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["établi (droit OHADA)"]
+
+[[valeurs]]
+parametre = "P5"
+cle = "references_bancaires"
+valeur = { texte = "Références bancaires de l'émetteur qui facture la taxe", regimes = ["reel_normal", "reel_simplifie"] }
+origine = "source"
+source = "compl. 1.2 (art. 366) ; compl. 2.3"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P5"
+cle = "cumul_references_bancaires"
+valeur = { texte = "absentes de l'arrêté n° 000155 : cumul retenu jusqu'à l'avis d'un professionnel" }
+origine = "choix"
+decide_par = "ADR-016, point 10"
+reserve = "position du complément, à valider"
+etat_adr = ["cumul retenu"]
+
+[[valeurs]]
+parametre = "P5"
+cle = "declaration"
+id = "importateur_grossiste_industriel"
+valeur = { libelle = "Vend comme importateur, grossiste ou industriel", texte = "déclenche le précompte (P9) ; déclarée par l'émetteur, jamais déduite" }
+origine = "source"
+source = "compl. 1.2 (art. 87-a, 88-c, 91) ; compl. 3.1 (arrêté n° 000150)"
+confiance = "etabli"
+nature_source = "texte_2026"
+texte_du = "2026-05-04"
+constatee_au = "2026-11-18"
+etat_adr = ["2026", "déclarée par l'émetteur"]
+
+[[valeurs]]
+parametre = "P5"
+cle = "format_identifiant"
+id = "nif"
+valeur = { texte = "aucun contrôle de forme" }
+origine = "source"
+source = "aucune section citée (ADR-016, point 10, P5 et P6)"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+reserve = "aucun contrôle de forme"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné"]
+
+# ------------------------------------------------------------------ P6 — Identifiants et qualités du client
+
+[[valeurs]]
+parametre = "P6"
+cle = "identifiant"
+id = "nom"
+valeur = { nom = "Nom ou raison sociale" }
+origine = "source"
+source = "compl. 2.1 (arrêté n° 000155) ; compl. 1.2 (art. 366)"
+confiance = "etabli"
+nature_source = "texte_2026"
+texte_du = "2026-05-04"
+constatee_au = "2026-11-18"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P6"
+cle = "identifiant"
+id = "nif"
+valeur = { nom = "NIF" }
+origine = "source"
+source = "compl. 2.1 (arrêté n° 000155) ; compl. 1.2 (art. 366)"
+confiance = "etabli"
+nature_source = "texte_2026"
+texte_du = "2026-05-04"
+constatee_au = "2026-11-18"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P6"
+cle = "identifiant"
+id = "adresse"
+valeur = { nom = "Adresse" }
+origine = "source"
+source = "compl. 2.1 (arrêté n° 000155) ; compl. 1.2 (art. 366)"
+confiance = "etabli"
+nature_source = "texte_2026"
+texte_du = "2026-05-04"
+constatee_au = "2026-11-18"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P6"
+cle = "client_particulier"
+valeur = { texte = "Client particulier sans NIF" }
+origine = "source"
+source = "06 § 5.1"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+reserve = "champ facultatif, absent du document s'il est vide ; son absence change le taux du précompte (P9)"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné"]
+
+[[valeurs]]
+parametre = "P6"
+cle = "qualite"
+id = "etat_ou_demembrement"
+valeur = { libelle = "État ou démembrement", texte = "déclenche la retenue de TVA (P9) ; déclarée sur la fiche client par l'émetteur" }
+origine = "source"
+source = "compl. 1.2 (art. 357)"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat_adr = ["2026", "déclarée sur la fiche client"]
+
+[[valeurs]]
+parametre = "P6"
+cle = "format_identifiant"
+id = "nif"
+valeur = { texte = "aucun contrôle de forme" }
+origine = "source"
+source = "aucune section citée (ADR-016, point 10, P5 et P6)"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+reserve = "aucun contrôle de forme"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné"]
+
+# ------------------------------------------------------------------ P7 — Types de documents et mentions
+
+[[valeurs]]
+parametre = "P7"
+cle = "types_offerts"
+valeur = { types = ["devis", "facture", "facture_acompte", "avoir"] }
+origine = "source"
+source = "compl. 2.1 (formulaire d'homologation, cas de test, guide)"
+confiance = "recoupe"
+nature_source = "support"
+reserve = "guide ou formulaire de l'administration, non normatif"
+constatee_au = "2026-11-18"
+etat_adr = ["types : support"]
+
+[[valeurs]]
+parametre = "P7"
+cle = "codes_dispositif_types"
+valeur = { facture = "FV", facture_acompte = "FT", avoir = "FA", facture_exportation = "EV", facture_acompte_exportation = "ET", avoir_exportation = "EA" }
+origine = "source"
+source = "compl. 2.1 (formulaire d'homologation, cas de test, guide)"
+confiance = "recoupe"
+nature_source = "support"
+reserve = "guide ou formulaire de l'administration, non normatif"
+constatee_au = "2026-11-18"
+etat_adr = ["types : support"]
+
+[[valeurs]]
+parametre = "P7"
+cle = "hors_certification"
+valeur = { types = ["devis", "pro_forma"] }
+origine = "source"
+source = "compl. 2.1"
+confiance = "etabli"
+nature_source = "texte_anterieur"
+reserve = "absence dans les textes lus"
+constatee_au = "2026-11-18"
+etat_adr = ["devis et pro forma hors certification"]
+
+[[valeurs]]
+parametre = "P7"
+cle = "mentions"
+id = "arrete_000155"
+valeur = { types = ["facture", "facture_acompte", "avoir"], liste = ["NIF du fournisseur", "numéro d'ordre et date", "nom, adresse et RCCM du fournisseur", "nom, NIF et adresse du client", "nature et objet", "quantité et désignation", "prix unitaire et global par article", { texte = "total hors TVA", regimes = ["reel_normal", "reel_simplifie"] }, { texte = "taux et montant de la taxe", regimes = ["reel_normal", "reel_simplifie"] }, { texte = "le cas échéant « exonéré »", regimes = ["reel_normal", "reel_simplifie"] }, "les précomptes et taxes sur les ventes, le cas échéant", "montant total dû par le client"] }
+origine = "source"
+source = "compl. 2.1, 2.3 (arrêté n° 000155 du 4 mai 2026, art. 2) ; compl. 3.1 (forfait : mêmes mentions moins tout ce qui touche la TVA ; « exonéré » : opération exonérée d'un assujetti)"
+confiance = "etabli"
+nature_source = "texte_2026"
+texte_du = "2026-05-04"
+constatee_au = "2026-11-18"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P7"
+cle = "mentions"
+id = "art_366"
+valeur = { types = ["facture", "facture_acompte", "avoir"], texte = "les sept mentions de l'art. 366 (dont les références bancaires)" }
+origine = "source"
+source = "compl. 1.2 (art. 366)"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P7"
+cle = "cumul_mentions"
+valeur = { texte = "mentions de l'arrêté n° 000155 cumulées avec les sept mentions de l'art. 366" }
+origine = "choix"
+decide_par = "ADR-016, point 10"
+reserve = "position du complément, à valider"
+etat_adr = ["cumul : position du complément, à valider"]
+
+[[valeurs]]
+parametre = "P7"
+cle = "elements_securite"
+valeur = { liste = ["code SECeF", "éléments de sécurité", "signature"] }
+origine = "source"
+source = "compl. 2.1 (arrêté n° 000155)"
+confiance = "etabli"
+nature_source = "texte_2026"
+reserve = "absents tant que P12 n'est pas raccordé"
+texte_du = "2026-05-04"
+constatee_au = "2026-11-18"
+etat_adr = ["apportés par le dispositif : absents tant qu'il n'est pas raccordé"]
+
+[[valeurs]]
+parametre = "P7"
+cle = "mentions"
+id = "forfait"
+valeur = { regime = "forfait", texte = "mêmes mentions moins tout ce qui touche la TVA (G8)" }
+origine = "source"
+source = "compl. 3.1"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P7"
+cle = "net_a_payer_imprime"
+valeur = { texte = "Net à payer après retenue (P9)" }
+origine = "source"
+source = "compl. 2.1 (l'arrêté ne demande que le « montant total dû »)"
+confiance = "non_renseigne"
+nature_source = "texte_2026"
+reserve = "calculé et gardé dans l'instantané, non imprimé (question R4)"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné"]
+
+[[valeurs]]
+parametre = "P7"
+cle = "mentions"
+id = "facture_acompte"
+valeur = { texte = "Facture d'acompte : mentions propres ; déduction des acomptes sur la facture finale" }
+origine = "source"
+source = "aucune section citée (ADR-016, point 10, P7)"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+reserve = "à valider (question R8)"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné, à valider"]
+
+[[valeurs]]
+parametre = "P7"
+cle = "mentions"
+id = "devis_nif"
+valeur = { types = ["devis"], liste = ["NIF"] }
+origine = "source"
+source = "compl. 1.2 (art. 776)"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat_adr = ["NIF : 2026"]
+
+# Le RCCM du devis (06 § 5.2, § 13.2) n'a pas d'état nommé dans la ligne du point 10 (« NIF :
+# 2026 ; absence de liste : établie ») : non renseigné (écart V2-E10).
+[[valeurs]]
+parametre = "P7"
+cle = "mentions"
+id = "devis_rccm"
+valeur = { types = ["devis"], liste = ["RCCM"] }
+origine = "source"
+source = "06 § 5.2, § 13.2"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+reserve = "état non nommé par la ligne du point 10 de l'ADR-016"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné"]
+
+[[valeurs]]
+parametre = "P7"
+cle = "liste_legale_devis"
+valeur = { liste = "aucune", texte = "aucune liste légale ; validité laissée à l'émetteur" }
+origine = "source"
+source = "compl. 1.2 (recherche plein texte)"
+confiance = "etabli"
+nature_source = "texte_2026"
+reserve = "absence dans les textes lus"
+constatee_au = "2026-11-18"
+etat_adr = ["absence de liste : établie"]
+
+[[valeurs]]
+parametre = "P7"
+cle = "emplacement_mentions"
+valeur = { texte = "Emplacement des mentions sur la page" }
+origine = "source"
+source = "06 § 5.1"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné"]
+
+[[valeurs]]
+parametre = "P7"
+cle = "conditions_paiement"
+valeur = { texte = "Conditions de paiement, échéance, pénalités, escompte : champs libres de l'émetteur" }
+origine = "source"
+source = "compl. 3.1"
+confiance = "non_renseigne"
+nature_source = "texte_2026"
+reserve = "aucun texte trouvé"
+constatee_au = "2026-11-18"
+etat_adr = ["aucun texte trouvé : champs libres"]
+
+# ------------------------------------------------------------------ P8 — Numérotation
+
+[[valeurs]]
+parametre = "P8"
+cle = "numero_unique"
+valeur = { suite = "chronologique_et_continue", texte = "numéro unique (art. 366 : mêmes sept mentions que l'ancien art. 251)" }
+origine = "source"
+source = "compl. 1.2 (art. 366)"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat_adr = ["2026 pour le numéro unique"]
+
+[[valeurs]]
+parametre = "P8"
+cle = "portee"
+valeur = { portee = "par_contribuable" }
+origine = "source"
+source = "06 § 6"
+confiance = "etabli"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["« par contribuable » : 06 § 6"]
+
+[[valeurs]]
+parametre = "P8"
+cle = "attribue_par"
+valeur = { attribue_par = "service", texte = "attribué par le service, y compris une fois raccordé (le logiciel garde son numéro d'ordre)" }
+origine = "source"
+source = "compl. 2.1 (circulaires n° 41 et 51 de 2021) ; compl. 6.1 n° 15"
+confiance = "etabli"
+nature_source = "texte_anterieur"
+reserve = "maintien sous le code 2026 non confirmé"
+constatee_au = "2026-11-18"
+etat_adr = ["numéro gardé par le logiciel : texte antérieur"]
+
+[[valeurs]]
+parametre = "P8"
+cle = "series"
+valeur = { texte = "séries par exercice ou par préfixe ; suites par établissement ; articulation avec les compteurs du module" }
+origine = "source"
+source = "06 § 6 ; compl. 2.1"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+reserve = "question R5"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné : [Choix du socle] …"]
+
+[[valeurs]]
+parametre = "P8"
+cle = "series"
+valeur = { series = "une_suite_par_type_de_document", remise_a_zero = false }
+origine = "defaut_du_socle"
+decide_par = "ADR-016, point 10"
+etat_adr = ["non renseigné : [Choix du socle] …"]
+
+# ------------------------------------------------------------------ P9 — Prélèvements additionnels
+
+[[valeurs]]
+parametre = "P9"
+cle = "prelevement"
+id = "precompte_is_iba"
+valeur = { libelle = "Précompte IS/IBA", nature = "ajoute_au_du", assiette = "toutes_taxes", operations = ["livraison_de_biens"], declencheur = { declaration = "importateur_grossiste_industriel" }, bareme = [{ critere = "client_avec_identifiant", identifiant = "nif", taux = "2" }, { critere = "client_sans_identifiant", identifiant = "nif", taux = "5" }], moment = "emission", mention_obligatoire = true, texte = "collecté par majoration du montant toutes taxes comprises, frais et accessoires compris ; ligne d'information" }
+origine = "source"
+source = "compl. 1.2 (art. 87-a, 88-c, 91, 92, 93, 98-2) ; compl. 3.1 (arrêté n° 000150, art. 4 à 7) ; compl. 3.3 (libellé)"
+confiance = "etabli"
+nature_source = "texte_2026"
+texte_du = "2026-05-04"
+constatee_au = "2026-11-18"
+etat = "actif"
+etat_adr = ["2026 : actif"]
+
+[[valeurs]]
+parametre = "P9"
+cle = "exclusions"
+id = "precompte_is_iba"
+valeur = { texte = "recharges téléphoniques vendues aux distributeurs, factures des administrations publiques… ; déclarées par l'émetteur par document, liste non codée" }
+origine = "source"
+source = "compl. 1.2 (art. 90)"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat_adr = ["2026", "déclarées par l'émetteur par document"]
+
+[[valeurs]]
+parametre = "P9"
+cle = "dispense"
+id = "precompte_is_iba"
+valeur = { texte = "dispense de l'acheteur par attestation : l'émetteur déclare l'attestation présentée, le service ne la vérifie pas" }
+origine = "source"
+source = "compl. 1.3 (art. 95 lu en partie)"
+confiance = "non_renseigne"
+nature_source = "texte_2026"
+reserve = "conditions non renseignées"
+constatee_au = "2026-11-18"
+etat_adr = ["conditions non renseignées"]
+
+[[valeurs]]
+parametre = "P9"
+cle = "prelevement"
+id = "precompte_prestations"
+valeur = { libelle = "Précompte sur les prestations de services", operations = ["prestation_de_services"], bareme = [{ critere = "client_avec_identifiant", identifiant = "nif", taux = "5" }, { critere = "client_sans_identifiant", identifiant = "nif", taux = "8" }] }
+origine = "source"
+source = "compl. 1.2 (art. 93)"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat = "declare_inactif"
+etat_adr = ["taux : 2026", "→ inactif"]
+
+[[valeurs]]
+parametre = "P9"
+cle = "qui_retient"
+id = "precompte_prestations"
+valeur = { texte = "qui le retient et sur quels clients en 2026 (« exigible par le paiement », art. 94, 98)" }
+origine = "source"
+source = "compl. 1.2 (art. 94, 98)"
+confiance = "non_renseigne"
+nature_source = "texte_2026"
+reserve = "non établi"
+constatee_au = "2026-11-18"
+etat_adr = ["qui le retient … non établi"]
+
+[[valeurs]]
+parametre = "P9"
+cle = "prelevement"
+id = "precompte_retenu_client"
+valeur = { libelle = "Précompte retenu par le client au paiement (État, entreprises au réel, projets, ONG)", nature = "retenu_par_le_client" }
+origine = "source"
+source = "06 § 3.2 ; compl. 1.1 (champ réécrit, art. 87-89)"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+reserve = "état au 31/12/2025, champ 2026 non relu"
+constatee_au = "2026-11-18"
+etat = "declare_inactif"
+etat_adr = ["état au 31/12/2025, champ 2026 non relu", "→ inactif"]
+
+[[valeurs]]
+parametre = "P9"
+cle = "prelevement"
+id = "retenue_tva_etat"
+valeur = { libelle = "Retenue de TVA à la source", nature = "retenu_par_le_client", assiette = "montant_de_taxe", part = "integrale", condition = { qualite = "etat_ou_demembrement" }, moment = "paiement", texte = "TVA « intégralement retenue » au paiement des factures des fournisseurs autorisés à la facturer" }
+origine = "source"
+source = "compl. 1.2, 1.4 (art. 357-362)"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat = "actif"
+etat_adr = ["2026 : actif", "active"]
+
+[[valeurs]]
+parametre = "P9"
+cle = "prelevement"
+id = "retenue_tva_entreprises_listees"
+valeur = { libelle = "Retenue de TVA par les organismes et entreprises dont la liste est arrêtée par circulaire", nature = "retenu_par_le_client" }
+origine = "source"
+source = "compl. 1.2, 1.3"
+confiance = "non_renseigne"
+nature_source = "texte_2026"
+reserve = "liste et dispense non trouvées"
+constatee_au = "2026-11-18"
+etat = "declare_inactif"
+etat_adr = ["liste et dispense non trouvées", "inactive"]
+
+[[valeurs]]
+parametre = "P9"
+cle = "prelevement"
+id = "taxe_paiements_numeraire"
+valeur = { libelle = "Taxe sur les paiements en numéraire", taux = "1", seuil = 100000, moment = "paiement", condition = { moyen_de_paiement = "numeraire" } }
+origine = "source"
+source = "06 § 3.2"
+confiance = "etabli"
+nature_source = "referentiel"
+reserve = "rectificative non intégrée (compl. 1, 6.1 n° 3)"
+constatee_au = "2026-11-18"
+etat = "declare_inactif"
+etat_adr = ["inactive"]
+
+[[valeurs]]
+parametre = "P9"
+cle = "assiette"
+id = "taxe_paiements_numeraire"
+valeur = { texte = "hors taxe à la création, toutes taxes pour la retenue de la rectificative" }
+origine = "source"
+source = "compl. 1 (rectificative non intégrée), 6.1 n° 3"
+confiance = "non_renseigne"
+nature_source = "texte_2026"
+reserve = "assiette non arbitrée"
+constatee_au = "2026-11-18"
+etat_adr = ["assiette non arbitrée"]
+
+[[valeurs]]
+parametre = "P9"
+cle = "prelevement"
+id = "timbre_quittance"
+valeur = { libelle = "Timbre de quittance", nature = "droit_sur_encaissement", montant_fixe = 200, par = "facture", condition = { moyen_de_paiement = "especes" }, dispense_facture_ttc_inferieure_a = 5000, dispense = "paiements scripturaux (virement, chèque, carte)", charge = "client ; le vendeur en répond", texte = "sur l'acquit d'une facture réglée en espèces ; jamais dans le total facturé" }
+origine = "source"
+source = "compl. 3.1 (art. 560-2, 543-29° et 30°, 546)"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat = "actif"
+etat_adr = ["2026 : actif"]
+
+[[valeurs]]
+parametre = "P9"
+cle = "rattachement"
+id = "timbre_quittance"
+valeur = { texte = "naît du paiement en espèces enregistré sur une facture d'au moins 5 000 F toutes taxes ; rattaché à l'acquit" }
+origine = "source"
+source = "compl. 3.1"
+confiance = "recoupe"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["rattachement à l'acquit : recoupé"]
+
+[[valeurs]]
+parametre = "P9"
+cle = "plusieurs_paiements"
+id = "timbre_quittance"
+valeur = { texte = "facture réglée en plusieurs paiements en espèces : un timbre par facture ou par acquit" }
+origine = "source"
+source = "compl. 3.2"
+confiance = "non_renseigne"
+nature_source = "texte_2026"
+reserve = "à valider (compl. 3.2)"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné, à valider"]
+
+[[valeurs]]
+parametre = "P9"
+cle = "plusieurs_paiements"
+id = "timbre_quittance"
+valeur = { regle = "un_seul_timbre_par_facture" }
+origine = "defaut_du_socle"
+decide_par = "ADR-016, point 10"
+etat_adr = ["en attendant, …"]
+
+[[valeurs]]
+parametre = "P9"
+cle = "monnaie_electronique"
+id = "timbre_quittance"
+valeur = { texte = "paiement par monnaie électronique : pas de timbre calculé" }
+origine = "source"
+source = "compl. 3.1, 3.2"
+confiance = "non_renseigne"
+nature_source = "texte_2026"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseignés"]
+
+[[valeurs]]
+parametre = "P9"
+cle = "mention_acquitte"
+id = "timbre_quittance"
+valeur = { mention = "Timbre fiscal acquitté", texte = "paiement sur état mensuel ; mention non imprimée" }
+origine = "source"
+source = "compl. 3.1, 3.2"
+confiance = "non_renseigne"
+nature_source = "texte_2026"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseignés"]
+
+# ------------------------------------------------------------------ P10 — Paiement
+
+[[valeurs]]
+parametre = "P10"
+cle = "delais_et_penalites"
+valeur = { texte = "Délai maximal, pénalité obligatoire, indemnité forfaitaire, mention imposée : champs libres" }
+origine = "source"
+source = "compl. 3.1"
+confiance = "non_renseigne"
+nature_source = "texte_2026"
+reserve = "aucun texte trouvé"
+constatee_au = "2026-11-18"
+etat_adr = ["aucun texte trouvé : champs libres"]
+
+[[valeurs]]
+parametre = "P10"
+cle = "interet_legal"
+valeur = { annee = 2026, taux = "5.3637", informatif = true }
+origine = "source"
+source = "06 § 10"
+confiance = "etabli"
+nature_source = "referentiel"
+reserve = "réserve du 06 § 10 ; valeur annuelle 2026, la période exacte n'est pas lue ; informatif, n'apparaît sur aucun document"
+constatee_au = "2026-11-18"
+etat_adr = ["établi avec la réserve du § 10 ; informatif"]
+
+[[valeurs]]
+parametre = "P10"
+cle = "moyens_de_paiement"
+valeur = { liste = [{ cle = "especes", libelle = "Espèces" }, { cle = "virement", libelle = "Virement" }, { cle = "cheque", libelle = "Chèque" }, { cle = "carte", libelle = "Carte bancaire" }, { cle = "monnaie_electronique", libelle = "Monnaie électronique" }] }
+origine = "produit"
+decide_par = "défaut de produit, story 6.6 (écart S10V1-E2)"
+reserve = "à valider (R1)"
+etat_adr = ["—"]
+
+# ------------------------------------------------------------------ P11 — Conservation
+
+[[valeurs]]
+parametre = "P11"
+cle = "conservation"
+valeur = { duree_ans = 10, depart = "dernière opération ou établissement du document", lieu = "en République du Niger" }
+origine = "source"
+source = "compl. 1.1, 4.3 (art. 801)"
+confiance = "etabli"
+nature_source = "texte_2026"
+en_vigueur_du = "2026-01-01"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P11"
+cle = "obligations_annexes"
+valeur = { liste = ["sources du logiciel à la disposition de l'administration", "registres des entreprises au forfait", "papier lisible dix ans"] }
+origine = "source"
+source = "06 § 9 ; compl. 2.1, 2.3 (circulaire n° 00007, V-c)"
+confiance = "etabli"
+nature_source = "texte_2026"
+constatee_au = "2026-11-18"
+etat_adr = ["2026"]
+
+[[valeurs]]
+parametre = "P11"
+cle = "portee_du_lieu"
+valeur = { texte = "portée du lieu pour un hébergement à l'étranger" }
+origine = "source"
+source = "compl. 4.3 ; pièce C2"
+confiance = "non_renseigne"
+nature_source = "texte_2026"
+constatee_au = "2026-11-18"
+etat_adr = ["portée du lieu … non renseigné"]
+
+# ------------------------------------------------------------------ P12 — Dispositif d'émission certifiée
+
+[[valeurs]]
+parametre = "P12"
+cle = "mode"
+valeur = { mode = "machine_ou_module", voies = ["e_mcf", "mcf"], texte = "deux voies : e-MCF (en ligne) ou MCF / unité de facturation" }
+origine = "source"
+source = "compl. 2.1"
+confiance = "etabli"
+nature_source = "texte_anterieur"
+reserve = "maintien sous le code 2026 non confirmé"
+constatee_au = "2026-11-18"
+etat_adr = ["texte antérieur"]
+
+[[valeurs]]
+parametre = "P12"
+cle = "interface_e_mcf"
+valeur = { texte = "interface de l'e-MCF" }
+origine = "source"
+source = "compl. 2.2"
+confiance = "non_renseigne"
+nature_source = "texte_anterieur"
+reserve = "documentation réservée aux comptes connectés"
+constatee_au = "2026-11-18"
+etat_adr = ["interface … non renseignée"]
+
+[[valeurs]]
+parametre = "P12"
+cle = "regimes_concernes"
+valeur = { regimes = "tous", texte = "tout régime est concerné, forfait compris (outil de l'administration ouvert au forfait depuis le 1er février 2023)" }
+origine = "source"
+source = "compl. 1.2 (art. 802), 2.1 (circulaire n° 00007, II-a)"
+confiance = "etabli"
+nature_source = "texte_2026"
+constatee_au = "2026-11-18"
+etat_adr = ["2026 (remplace …"]
+
+[[valeurs]]
+parametre = "P12"
+cle = "types_concernes"
+valeur = { codes = ["FV", "FT", "FA", "EV", "ET", "EA"] }
+origine = "source"
+source = "compl. 2.1"
+confiance = "recoupe"
+nature_source = "support"
+reserve = "guide ou formulaire de l'administration, non normatif"
+constatee_au = "2026-11-18"
+etat_adr = ["support"]
+
+[[valeurs]]
+parametre = "P12"
+cle = "hors_connexion"
+valeur = { texte = "voie en ligne sans tolérance (machine de secours exigée) ; machine : transmission différée" }
+origine = "source"
+source = "compl. 2.1"
+confiance = "etabli"
+nature_source = "texte_anterieur"
+reserve = "maintien sous le code 2026 non confirmé"
+constatee_au = "2026-11-18"
+etat_adr = ["texte antérieur"]
+
+[[valeurs]]
+parametre = "P12"
+cle = "rendu"
+valeur = { texte = "rendu de la voie en ligne : PDF, format A4 ou A8 ; facture délivrée pour chaque transaction" }
+origine = "source"
+source = "compl. 2.1 (circulaire n° 00007, V-a, d)"
+confiance = "etabli"
+nature_source = "texte_anterieur"
+reserve = "maintien sous le code 2026 non confirmé"
+texte_du = "2023-01-26"
+constatee_au = "2026-11-18"
+etat_adr = ["texte antérieur"]
+
+[[valeurs]]
+parametre = "P12"
+cle = "obligations_editeur"
+valeur = { liste = ["inaltérabilité", "clôtures journalière, mensuelle, annuelle", "archivage au moins annuel", "identité entre l'imprimé et les données envoyées", "le contribuable ne choisit pas les factures soumises"] }
+origine = "source"
+source = "compl. 2.1 (arrêté n° 00473, art. 22)"
+confiance = "etabli"
+nature_source = "texte_anterieur"
+reserve = "maintien sous le code 2026 non confirmé"
+texte_du = "2020-11-20"
+constatee_au = "2026-11-18"
+etat_adr = ["texte antérieur"]
+
+[[valeurs]]
+parametre = "P12"
+cle = "homologation"
+valeur = { texte = "sans durée fixe ; nouvelle homologation à toute nouvelle version ; étude en trois mois" }
+origine = "source"
+source = "compl. 2.1, 2.2"
+confiance = "etabli"
+nature_source = "texte_anterieur"
+reserve = "maintien sous le code 2026 non confirmé"
+constatee_au = "2026-11-18"
+etat_adr = ["texte antérieur"]
+
+[[valeurs]]
+parametre = "P12"
+cle = "cout_homologation"
+valeur = { texte = "coût de l'homologation" }
+origine = "source"
+source = "compl. 2.1, 2.2"
+confiance = "non_renseigne"
+nature_source = "texte_anterieur"
+reserve = "coût non trouvé"
+constatee_au = "2026-11-18"
+etat_adr = ["coût : non renseigné"]
+
+[[valeurs]]
+parametre = "P12"
+cle = "etat_raccordement"
+valeur = { etat = "requis_non_raccorde" }
+origine = "produit"
+decide_par = "ADR-016, point 6"
+etat_adr = ["—"]
+
+[[valeurs]]
+parametre = "P12"
+cle = "avertissement_emission"
+valeur = { texte = "Ce document n'est pas une facture certifiée. Au Niger, tout régime, forfait compris, doit délivrer une facture certifiée ; ce service n'est ni homologué ni raccordé." }
+origine = "produit"
+decide_par = "ADR-016, point 6"
+reserve = "à valider (R1)"
+etat_adr = ["—"]
+
+[[valeurs]]
+parametre = "P12"
+cle = "mention_non_certification"
+valeur = { intitule = "Facture", mention = "non certifiée" }
+origine = "produit"
+decide_par = "ADR-016, point 6"
+reserve = "à valider (R1)"
+etat_adr = ["—"]
+
+# ------------------------------------------------------------------ P13 — Avoir
+
+[[valeurs]]
+parametre = "P13"
+cle = "avoir"
+valeur = { certifie = true, motif_obligatoire = true, plafond = "total_et_par_traitement_et_par_prelevement", contenu = "même client, même objet, tout ou partie des mêmes articles, mêmes groupes", reference_origine = true, delai = "aucun", texte = "seul moyen d'annuler ou de corriger une facture certifiée ; motif en ligne de commentaire" }
+origine = "source"
+source = "compl. 2.1 (circulaire n° 00067 du 2 sept. 2025, II-1 à 5)"
+confiance = "etabli"
+nature_source = "texte_anterieur"
+reserve = "maintien sous le code 2026 non confirmé"
+texte_du = "2025-09-02"
+constatee_au = "2026-11-18"
+etat_adr = ["texte antérieur (2025)"]
+
+[[valeurs]]
+parametre = "P13"
+cle = "pieces"
+id = "client_particulier"
+valeur = { liste = ["contact du client", "copie de sa pièce d'identité"] }
+origine = "source"
+source = "compl. 2.1 (circulaire n° 00067, II-4)"
+confiance = "etabli"
+nature_source = "texte_anterieur"
+reserve = "maintien sous le code 2026 non confirmé ; donnée personnelle (point 12) : collecte tant que non raccordé = question R9"
+texte_du = "2025-09-02"
+constatee_au = "2026-11-18"
+etat_adr = ["texte antérieur"]
+
+[[valeurs]]
+parametre = "P13"
+cle = "registre_avoirs"
+valeur = { colonnes = ["dates et références des factures et des avoirs", "motifs", "identité du client (NIF et raison sociale, ou nom, prénom et pièce d'identité)", "contacts", "pièces"], texte = "à défaut, avoirs traités comme factures fictives ; produit par le service à partir des documents émis" }
+origine = "source"
+source = "compl. 2.1 (circulaire n° 00067, III ; circulaire n° 00007, V-e)"
+confiance = "etabli"
+nature_source = "texte_anterieur"
+reserve = "maintien sous le code 2026 non confirmé"
+texte_du = "2025-09-02"
+constatee_au = "2026-11-18"
+etat_adr = ["texte antérieur"]
+
+[[valeurs]]
+parametre = "P13"
+cle = "prealable"
+valeur = { texte = "la facture d'origine est connue du serveur de l'administration" }
+origine = "source"
+source = "compl. 2.1 (circulaire n° 00067, II-6)"
+confiance = "etabli"
+nature_source = "texte_anterieur"
+reserve = "maintien sous le code 2026 non confirmé ; sans objet tant que P12 n'est pas raccordé"
+texte_du = "2025-09-02"
+constatee_au = "2026-11-18"
+etat_adr = ["sans objet tant que non raccordé"]
+
+[[valeurs]]
+parametre = "P13"
+cle = "sens_des_montants"
+valeur = { texte = "sens des montants d'un avoir" }
+origine = "source"
+source = "aucune section citée (ADR-016, point 10, P13)"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné : [Choix du socle] …"]
+
+[[valeurs]]
+parametre = "P13"
+cle = "sens_des_montants"
+valeur = { sens = "positifs_sur_un_document_inverse" }
+origine = "defaut_du_socle"
+decide_par = "ADR-016, point 10"
+etat_adr = ["non renseigné : [Choix du socle] …"]
+
+# ------------------------------------------------------------------ P14 — Fuseau
+
+[[valeurs]]
+parametre = "P14"
+cle = "fuseau"
+valeur = { nom = "Africa/Niamey", texte = "décalage +01:00, sans heure d'été depuis 1960" }
+origine = "source"
+source = "tzdata 2026e"
+confiance = "etabli"
+nature_source = "norme"
+reserve = "donnée géographique, pas une valeur réglementaire"
+constatee_au = "2026-11-18"
+etat_adr = ["établi (norme)"]

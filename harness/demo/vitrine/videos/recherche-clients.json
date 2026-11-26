@@ -1,0 +1,50 @@
+{
+  "slug": "recherche-clients",
+  "title": "Retrouver un client (FC-2) : taper une partie de son nom, avec ou sans accents, dans la liste et depuis un brouillon (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné un fichier de 55 clients, dont Élodie Dupré et deux Awa"
+    },
+    {
+      "t": 3,
+      "texte": "Quand j'ouvre la liste de mes clients et tape « dupre »"
+    },
+    {
+      "t": 5,
+      "texte": "Alors seule Élodie Dupré est montrée, accents ou non"
+    },
+    {
+      "t": 6,
+      "texte": "Quand je cherche un nom qui n'existe pas"
+    },
+    {
+      "t": 7,
+      "texte": "Alors l'écran le dit et propose de créer un client"
+    },
+    {
+      "t": 8,
+      "texte": "Quand je cherche « client », que 51 fiches portent"
+    },
+    {
+      "t": 10,
+      "texte": "Alors 50 sont montrées, rangées par nom, et l'écran dit d'affiner"
+    },
+    {
+      "t": 11,
+      "texte": "Quand j'efface le texte"
+    },
+    {
+      "t": 12,
+      "texte": "Alors ce n'est plus une recherche : tous mes clients, sans « affinez »"
+    },
+    {
+      "t": 13,
+      "texte": "Quand je prépare un devis et cherche son client de la même façon"
+    },
+    {
+      "t": 16,
+      "texte": "Alors le brouillon est pour le client trouvé"
+    }
+  ]
+}

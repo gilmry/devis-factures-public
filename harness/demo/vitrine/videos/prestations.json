@@ -1,0 +1,118 @@
+{
+  "slug": "prestations",
+  "title": "Mes prestations habituelles (FC-2) : les enregistrer une fois, les ajouter en un geste à un devis ; la ligne est une copie (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné mon entreprise décrite, mon pays et mon régime choisis, et aucune prestation"
+    },
+    {
+      "t": 3,
+      "texte": "Quand j'ouvre « Mes prestations » depuis Mon compte"
+    },
+    {
+      "t": 4,
+      "texte": "Alors la liste m'invite à enregistrer mes prestations habituelles"
+    },
+    {
+      "t": 5,
+      "texte": "Quand j'enregistre une prestation sans désignation"
+    },
+    {
+      "t": 6,
+      "texte": "Alors l'écran me dit que la désignation est obligatoire, et rien n'est enregistré"
+    },
+    {
+      "t": 7,
+      "texte": "Quand j'enregistre « Pose de carrelage », au mètre carré, à 1500, avec un traitement de taxe offert à mon régime"
+    },
+    {
+      "t": 9,
+      "texte": "Alors elle est gardée, son prix dans la monnaie de mon pays, posée par le service"
+    },
+    {
+      "t": 10,
+      "texte": "Quand j'en enregistre une seconde, sans prix, et un texte piégé dans la désignation"
+    },
+    {
+      "t": 11,
+      "texte": "Alors elle montre « Prix non renseigné », et le texte piégé est montré tel quel"
+    },
+    {
+      "t": 12,
+      "texte": "Quand je cherche « CARRELAGE »"
+    },
+    {
+      "t": 14,
+      "texte": "Alors seule la pose de carrelage est trouvée"
+    },
+    {
+      "t": 16,
+      "texte": "Quand un autre compte cherche à lire ma prestation, ou à la supprimer"
+    },
+    {
+      "t": 18,
+      "texte": "Alors il reçoit la réponse d'une prestation absente, et sa liste est vide"
+    },
+    {
+      "t": 19,
+      "texte": "Quand une monnaie est envoyée au service avec une prestation, quel que soit l'écran"
+    },
+    {
+      "t": 20,
+      "texte": "Alors elle est refusée : aucune monnaie ni aucun taux ne se saisit"
+    },
+    {
+      "t": 21,
+      "texte": "Étant donné un brouillon de devis en ligne, d'une ligne"
+    },
+    {
+      "t": 23,
+      "texte": "Quand j'ajoute la pose de carrelage, quantité 2,5"
+    },
+    {
+      "t": 24,
+      "texte": "Alors une ligne est ajoutée en fin de brouillon, avec ses valeurs et ma quantité ; ses montants viennent du service"
+    },
+    {
+      "t": 25,
+      "texte": "Quand « ajouter » arrive une seconde fois depuis la même version (double appui)"
+    },
+    {
+      "t": 28,
+      "texte": "Alors une seule ligne est ajoutée : le second ajout est un conflit"
+    },
+    {
+      "t": 29,
+      "texte": "Quand le brouillon change ailleurs pendant que j'ajoute"
+    },
+    {
+      "t": 30,
+      "texte": "Alors rien n'est ajouté, l'écran le dit et montre la version en ligne, relue avec ses montants"
+    },
+    {
+      "t": 31,
+      "texte": "Quand je modifie puis supprime la prestation, et relis le brouillon"
+    },
+    {
+      "t": 32,
+      "texte": "Alors sa ligne ne change pas : c'est une copie, pas un renvoi"
+    },
+    {
+      "t": 33,
+      "texte": "Quand je garde une prestation à un traitement de taxe, puis je passe à un régime qui ne l'offre pas"
+    },
+    {
+      "t": 34,
+      "texte": "Alors la ligne ajoutée ne reprend pas ce traitement (« non renseigné », ou celui que le régime impose : 4.5), et je suis prévenu"
+    },
+    {
+      "t": 35,
+      "texte": "Quand je n'ai plus de réseau, sur la fiche du brouillon"
+    },
+    {
+      "t": 36,
+      "texte": "Alors l'ajout d'une prestation n'est pas proposé : il se fait en ligne"
+    }
+  ]
+}

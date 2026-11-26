@@ -1,0 +1,23 @@
+---
+// Mon entreprise (story 2.1) : l'identité de l'entreprise, saisie une fois ; pays et régime (story 2.2) ;
+// identifiants et références bancaires (story 2.4) ; son logo (story S4) ; sa numérotation (story 2.3,
+// sous le logo). Page protégée. Neuve.
+import Gabarit from '../layouts/Gabarit.astro';
+import MonEntreprise from '../composants/MonEntreprise.svelte';
+import PaysEtRegime from '../composants/PaysEtRegime.svelte';
+import LogoEntreprise from '../composants/LogoEntreprise.svelte';
+import Identifiants from '../composants/Identifiants.svelte';
+import Numerotation from '../composants/Numerotation.svelte';
+import { monEntreprise } from '../textes/entreprise';
+import '../styles/fiches.css';
+import '../styles/devis.css';
+---
+<Gabarit titre={monEntreprise.titre} protegee>
+  <h1>{monEntreprise.titre}</h1>
+  <p>{monEntreprise.intro}</p>
+  <MonEntreprise client:load />
+  <PaysEtRegime client:load />
+  <Identifiants client:load />
+  <LogoEntreprise client:load />
+  <Numerotation client:load />
+</Gabarit>

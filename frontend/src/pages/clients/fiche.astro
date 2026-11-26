@@ -1,0 +1,14 @@
+---
+// Fiche client (story 3.2) : `/app/clients/fiche/?id=…` (architecture, Couche 4 : l'identifiant passe
+// dans l'adresse, aucun routage côté serveur). Page protégée. Neuve.
+import Gabarit from '../../layouts/Gabarit.astro';
+import FicheClient from '../../composants/FicheClient.svelte';
+import { fiche } from '../../textes/clients';
+import '../../styles/fiches.css';
+// Story 3.7 : les gestes du retrait (confirmation dans la page) ont le style de ceux des devis.
+import '../../styles/devis.css';
+---
+<Gabarit titre={fiche.titre} protegee>
+  <h1>{fiche.titre}</h1>
+  <FicheClient client:load />
+</Gabarit>

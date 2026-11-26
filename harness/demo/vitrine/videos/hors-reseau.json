@@ -1,0 +1,150 @@
+{
+  "slug": "hors-reseau",
+  "title": "Ouvrir le service sans réseau (FC-3) : les pages s'ouvrent, un bandeau dit « hors réseau », aucune donnée gardée sur l'appareil (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné que j'ai déjà ouvert le service sur ce téléphone, avec du réseau"
+    },
+    {
+      "t": 3,
+      "texte": "Quand je l'ouvre sans réseau"
+    },
+    {
+      "t": 5,
+      "texte": "Alors la page s'affiche et un bandeau dit « hors réseau »"
+    },
+    {
+      "t": 6,
+      "texte": "Quand j'ouvre « Clients », une page qui montre des données en ligne"
+    },
+    {
+      "t": 7,
+      "texte": "Alors elle dit qu'il faut du réseau pour les voir, et ne montre rien d'ancien"
+    },
+    {
+      "t": 8,
+      "texte": "Quand le réseau revient"
+    },
+    {
+      "t": 9,
+      "texte": "Alors le bandeau disparaît et la page montre mes clients, lus du service"
+    },
+    {
+      "t": 10,
+      "texte": "Étant donné mon entreprise décrite, mon pays et un régime où je choisis le traitement de chaque ligne"
+    },
+    {
+      "t": 11,
+      "texte": "Quand sur le terrain, sans réseau, j'ouvre « nouveau devis »"
+    },
+    {
+      "t": 12,
+      "texte": "Alors l'écran ne me propose aucun client, ni aucun traitement, et dit que les montants seront calculés en ligne"
+    },
+    {
+      "t": 13,
+      "texte": "Quand je prépare deux lignes avec leurs prix, une validité et des notes"
+    },
+    {
+      "t": 14,
+      "texte": "Alors aucun total ni aucun montant calculé n'est montré, et aucun traitement de taxe n'est proposé"
+    },
+    {
+      "t": 15,
+      "texte": "Quand je l'enregistre"
+    },
+    {
+      "t": 16,
+      "texte": "Alors il est gardé sur ce téléphone, sans client, et je vois qu'il n'est « pas encore en ligne »"
+    },
+    {
+      "t": 17,
+      "texte": "Quand le réseau revient, le service ouvert"
+    },
+    {
+      "t": 18,
+      "texte": "Alors il s'enregistre en ligne une seule fois, sans ressaisie, et l'indication « pas encore en ligne » disparaît"
+    },
+    {
+      "t": 19,
+      "texte": "Alors il apparaît « à rattacher » dans mes devis"
+    },
+    {
+      "t": 21,
+      "texte": "Alors sans traitement choisi, sa fiche dit le traitement qui manque à chaque ligne, sans montant (écart S6VB-E1 : nets et total hors taxe attendus)"
+    },
+    {
+      "t": 24,
+      "texte": "Quand je lui choisis un client, et le traitement de chaque ligne, en ligne"
+    },
+    {
+      "t": 26,
+      "texte": "Alors il est rattaché, et ses taxes et son total toutes taxes sont calculés par le service"
+    },
+    {
+      "t": 27,
+      "texte": "Quand sans réseau, j'enregistre un nouveau client"
+    },
+    {
+      "t": 28,
+      "texte": "Alors sa fiche est gardée sur l'appareil, et je vois qu'elle n'est « pas encore en ligne »"
+    },
+    {
+      "t": 29,
+      "texte": "Quand sans réseau toujours, je prépare aussi un brouillon de devis"
+    },
+    {
+      "t": 30,
+      "texte": "Quand le réseau revient"
+    },
+    {
+      "t": 31,
+      "texte": "Alors la fiche s'enregistre une seule fois et apparaît dans mes clients ; le brouillon reste « à rattacher »"
+    },
+    {
+      "t": 33,
+      "texte": "Quand je rattache ce brouillon à cette fiche, en ligne"
+    },
+    {
+      "t": 35,
+      "texte": "Alors il est rattaché à la fiche créée sans réseau"
+    },
+    {
+      "t": 36,
+      "texte": "Étant donné deux fiches « pas encore en ligne » sur ce téléphone, et le service pas encore joignable"
+    },
+    {
+      "t": 37,
+      "texte": "Quand je demande à me déconnecter"
+    },
+    {
+      "t": 38,
+      "texte": "Alors le service me dit combien d'éléments ne sont pas en ligne, et propose d'attendre leur envoi"
+    },
+    {
+      "t": 39,
+      "texte": "Quand le service redevient joignable, et j'attends leur envoi"
+    },
+    {
+      "t": 41,
+      "texte": "Alors ils partent, puis je suis déconnecté"
+    },
+    {
+      "t": 43,
+      "texte": "Quand je me déconnecte, puis j'ouvre le service sans réseau"
+    },
+    {
+      "t": 45,
+      "texte": "Alors je vois la page de connexion et rien d'autre"
+    },
+    {
+      "t": 46,
+      "texte": "Quand sans réseau, j'ouvre une adresse qui n'est pas gardée sur l'appareil"
+    },
+    {
+      "t": 47,
+      "texte": "Alors un message clair le dit"
+    }
+  ]
+}

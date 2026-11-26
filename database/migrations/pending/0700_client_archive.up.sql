@@ -1,0 +1,15 @@
+-- Story 3.7 — retirer un client : l'archiver ou le supprimer (FR-027, défaut N7 ; architecture,
+-- « Retirer un client »). Numéro pris dans la plage 0700 à 0749 (voie A du Sprint 7).
+--
+-- `archive_le` : vide pour un client courant, posé (horodatage du service, jamais de la base) quand
+-- le retrait trouve le client cité par un document ; vidé quand on le rétablit. La fiche archivée
+-- reste dans la table : elle suit le compte et s'efface à sa fermeture (ADR-017, point 2 ; durée de
+-- garde : question R22, défaut réversible). Colonne additive, sans défaut : les fiches existantes
+-- sont courantes.
+--
+-- La barrière en base contre la suppression d'un client cité est déjà là : la clé étrangère
+-- composée de `devis` vers `client` (0200), en NO ACTION — vérifiée à la fin de l'instruction, elle
+-- refuse comme RESTRICT la suppression d'un client cité, et laisse passer l'effacement d'un compte en
+-- cascade (écart S3V1-E3, gardé : S7VA-E3). `document_emis.client` n'a pas de clé (ADR-017 : une
+-- table en ajout seul ne cite pas une table effaçable) ; le cas d'usage la lit.
+ALTER TABLE client ADD COLUMN archive_le TIMESTAMPTZ;

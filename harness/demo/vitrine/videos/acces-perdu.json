@@ -1,0 +1,58 @@
+{
+  "slug": "acces-perdu",
+  "title": "Accès perdu (FC-5) : mot de passe oublié, le lien reçu, un nouveau mot de passe, puis le changer depuis « Mon compte » (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné la page « se connecter », et un mot de passe oublié"
+    },
+    {
+      "t": 2,
+      "texte": "Quand je choisis « mot de passe oublié »"
+    },
+    {
+      "t": 4,
+      "texte": "Quand je donne l'adresse de mon compte"
+    },
+    {
+      "t": 5,
+      "texte": "Alors l'écran répond la même phrase, que l'adresse ait un compte ou non"
+    },
+    {
+      "t": 6,
+      "texte": "Alors un message portant un lien à usage unique est déposé dans la file des courriels"
+    },
+    {
+      "t": 7,
+      "texte": "Quand j'ouvre le lien"
+    },
+    {
+      "t": 8,
+      "texte": "Alors le lien quitte la barre d'adresse dès qu'il est lu"
+    },
+    {
+      "t": 9,
+      "texte": "Quand je choisis un nouveau mot de passe"
+    },
+    {
+      "t": 11,
+      "texte": "Quand je me connecte avec le nouveau"
+    },
+    {
+      "t": 13,
+      "texte": "Alors j'arrive sur l'accueil de mon compte"
+    },
+    {
+      "t": 14,
+      "texte": "Quand j'ouvre « Mon compte »"
+    },
+    {
+      "t": 15,
+      "texte": "Quand je change mon mot de passe en donnant l'actuel"
+    },
+    {
+      "t": 17,
+      "texte": "Alors le nouveau remplace l'ancien, et cette session reste ouverte"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+# HTTP — adaptateur Actix, seule couche qui connaît Actix ; binaire `server`.
+# Paquet `df-http` (dossier `http/`, ADR-015 point 6) : le nom `http` est déjà celui d'une
+# bibliothèque qu'Actix tire, deux paquets du même nom rendraient `-p http` ambigu.
+[package]
+name = "df-http"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "server"
+path = "src/main.rs"
+
+# Programme d'export du contrat (S0.6) : `cargo run -p df-http --bin openapi openapi/api.json`.
+[[bin]]
+name = "openapi"
+path = "src/bin/openapi.rs"
+
+[dependencies]
+domaine.workspace = true
+application.workspace = true
+adaptateurs.workspace = true
+actix-web.workspace = true
+actix-files.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+utoipa.workspace = true
+# Tâche d'envoi des courriels (S0.10) : signal de dépôt.
+tokio.workspace = true
+
+[dev-dependencies]
+jsonschema.workspace = true
+uuid.workspace = true
+tokio.workspace = true

@@ -1,0 +1,174 @@
+{
+  "slug": "premier-compte",
+  "title": "Premier compte (FC-1) : mon adresse, le lien reçu, mon mot de passe, l'accueil, mon entreprise ; puis le banc du socle (360 px)",
+  "narration": [
+    {
+      "t": 1,
+      "texte": "Étant donné la page « créer un compte », ouverte à 360 px"
+    },
+    {
+      "t": 3,
+      "texte": "Quand je donne mon adresse électronique"
+    },
+    {
+      "t": 4,
+      "texte": "Alors l'écran répond « si cette adresse peut recevoir un compte, un message vient de partir »"
+    },
+    {
+      "t": 5,
+      "texte": "Alors un message portant un lien à usage unique est déposé dans la file des courriels"
+    },
+    {
+      "t": 6,
+      "texte": "Quand j'ouvre le lien sur un autre appareil"
+    },
+    {
+      "t": 8,
+      "texte": "Alors le lien quitte la barre d'adresse dès qu'il est lu"
+    },
+    {
+      "t": 9,
+      "texte": "Quand je choisis un mot de passe accepté"
+    },
+    {
+      "t": 10,
+      "texte": "Alors mon compte est actif, ma session est ouverte et j'arrive sur l'accueil, vide"
+    },
+    {
+      "t": 11,
+      "texte": "Alors « nouveau devis » est le premier geste proposé, et je suis guidé vers mes premières actions"
+    },
+    {
+      "t": 12,
+      "texte": "Quand j'ouvre « Mon entreprise » depuis « Mon compte »"
+    },
+    {
+      "t": 14,
+      "texte": "Alors le formulaire est vide : rien n'est encore enregistré"
+    },
+    {
+      "t": 15,
+      "texte": "Quand j'enregistre un nom fait d'espaces et une adresse électronique mal formée"
+    },
+    {
+      "t": 16,
+      "texte": "Alors rien n'est enregistré, et l'écran dit chaque règle non tenue"
+    },
+    {
+      "t": 17,
+      "texte": "Quand j'enregistre le nom et les coordonnées de mon entreprise"
+    },
+    {
+      "t": 18,
+      "texte": "Alors l'identité de mon entreprise est enregistrée"
+    },
+    {
+      "t": 19,
+      "texte": "Quand je dépose comme logo un fichier qui n'est pas une image"
+    },
+    {
+      "t": 20,
+      "texte": "Alors il est refusé, nommé, et aucun logo n'est posé"
+    },
+    {
+      "t": 21,
+      "texte": "Quand je dépose le logo de mon entreprise"
+    },
+    {
+      "t": 24,
+      "texte": "Alors je le vois sur la page"
+    },
+    {
+      "t": 25,
+      "texte": "Quand je remplace le logo"
+    },
+    {
+      "t": 26,
+      "texte": "Alors le nouveau logo remplace l'ancien"
+    },
+    {
+      "t": 27,
+      "texte": "Quand je retire le logo"
+    },
+    {
+      "t": 28,
+      "texte": "Alors l'ancien n'est plus servi"
+    },
+    {
+      "t": 29,
+      "texte": "Quand j'ouvre « Mon compte »"
+    },
+    {
+      "t": 30,
+      "texte": "Alors j'y vois l'adresse de mon compte et le bouton « se déconnecter »"
+    },
+    {
+      "t": 31,
+      "texte": "Quand je passe par l'accueil, reviens à « Mon compte », puis me déconnecte"
+    },
+    {
+      "t": 33,
+      "texte": "Alors plus rien de mes données n'est consultable, même par le retour en arrière"
+    },
+    {
+      "t": 34,
+      "texte": "Étant donné la page « se connecter »"
+    },
+    {
+      "t": 36,
+      "texte": "Quand je me trompe de mot de passe, puis d'adresse"
+    },
+    {
+      "t": 38,
+      "texte": "Quand cinq essais échouent de suite"
+    },
+    {
+      "t": 42,
+      "texte": "Quand je me connecte avec mon adresse et mon mot de passe"
+    },
+    {
+      "t": 44,
+      "texte": "Alors j'arrive sur l'accueil de mon compte"
+    },
+    {
+      "t": 45,
+      "texte": "Quand A ouvre sa session"
+    },
+    {
+      "t": 47,
+      "texte": "Alors la page la reconnaît"
+    },
+    {
+      "t": 48,
+      "texte": "Quand B ouvre la sienne, dans un autre navigateur"
+    },
+    {
+      "t": 49,
+      "texte": "Alors chacune garde ses cookies"
+    },
+    {
+      "t": 50,
+      "texte": "Quand A ouvre un second onglet"
+    },
+    {
+      "t": 52,
+      "texte": "Quand le réseau est coupé"
+    },
+    {
+      "t": 53,
+      "texte": "Alors les requêtes échouent, puis repassent au retour du réseau"
+    },
+    {
+      "t": 54,
+      "texte": "Quand A choisit un nouveau mot de passe par le lien lu dans la file des courriels"
+    },
+    {
+      "t": 55,
+      "texte": "Alors ses sessions sont fermées, celle de B non"
+    },
+    {
+      "t": 58,
+      "texte": "Alors A se reconnecte avec le nouveau mot de passe, puis ferme sa session"
+    }
+  ]
+}

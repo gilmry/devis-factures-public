@@ -1,0 +1,54 @@
+---
+// Gabarit commun des pages (S0.7). Repris de Carnet (frontend/src/layouts/Gabarit.astro, commit
+// 0599224c, licence MIT, AVIS-TIERS.md), adapté : téléphone d'abord, navigation en **barre basse**
+// (neuve ; le gabarit de Carnet est fait pour un poste de travail), sans thèmes, sans bandeau
+// d'établissement, sans session ni droits (S0.8 et les stories d'écran) ; textes tirés du
+// catalogue (src/textes/), jamais écrits dans le balisage. La CSP par empreintes est posée par
+// Astro dans chaque page ; l'interdiction d'affichage dans un cadre, par le serveur.
+// Story 1.2 : une page `protegee` ne se montre qu'à une session vivante (îlot de garde : sinon,
+// renvoi à la connexion) ; une page `publique` (connexion, inscription) n'a pas de barre basse, dont
+// les écrans demandent une session.
+// Story S6 : le bandeau « hors réseau » (îlot `EtatReseau`, qui inscrit aussi la coquille hors réseau)
+// sur toute page ; une page protégée ouverte sans réseau ne montre rien de son contenu, seulement
+// qu'il faut du réseau (la garde le décide, `data-ouverture`).
+// Stories 4.3, S2 et 4.10 : une page protégée `sansReseau` (nouveau devis, nouveau client, « Mon
+// compte ») sert sans réseau : elle ne montre aucune donnée en ligne, et garde sa saisie sur l'appareil.
+import '../styles/socle.css';
+import Garde from '../composants/Garde.svelte';
+import EtatReseau from '../composants/EtatReseau.svelte';
+import { horsReseau, navigation, produit } from '../textes/socle';
+interface Props {
+  titre: string;
+  protegee?: boolean;
+  publique?: boolean;
+  sansReseau?: boolean;
+}
+const { titre, protegee = false, publique = false, sansReseau = false } = Astro.props;
+const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
+const courant = (href: string) => (href.replace(/\/$/, '') || '/') === chemin;
+const titrePage = `${titre} — ${produit}`;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{titrePage}</title>
+  </head>
+  <body data-protegee={protegee ? '' : undefined} data-sans-reseau={sansReseau ? '' : undefined}>
+    {protegee && <Garde client:load />}
+    <a class="lien-evitement" href="#ecran">{navigation.evitement}</a>
+    <header class="entete">{produit}</header>
+    <EtatReseau client:load />
+    <p id="il-faut-du-reseau" class="il-faut-du-reseau" role="status">{horsReseau.donnees}</p>
+    <main id="ecran" class="ecran">
+      <slot />
+    </main>
+    <nav class="barre-basse" aria-label={navigation.libelle} hidden={publique}>
+      {navigation.liens.map((l) => (
+        <a href={l.href} data-cle={l.cle} aria-current={courant(l.href) ? 'page' : undefined}>{l.libelle}</a>
+      ))}
+    </nav>
+  </body>
+</html>

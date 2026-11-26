@@ -1,0 +1,69 @@
+# Devis-Factures — espace de travail : quatre crates de l'hexagone (S0.4, nommage de Carnet,
+# ADR-015 point 6) et les deux crates du cœur homologable (ADR-016, point 6 bis).
+# Règle de dépendance vérifiée par `verify` (contrôle D1) :
+#   domaine     → rien (au plus le cœur) ; aucune bibliothèque externe ;
+#   application → domaine (et le cœur) ;
+#   adaptateurs → domaine, application, bibliothèques d'infrastructure ;
+#   http        → tout ce qui précède, Actix ;
+#   coeur, coeur-adaptateurs → rien hors du cœur ; coeur : bibliothèque standard seule.
+[workspace]
+resolver = "2"
+members = ["coeur", "coeur-adaptateurs", "domaine", "application", "adaptateurs", "http"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+domaine = { path = "domaine" }
+application = { path = "application" }
+adaptateurs = { path = "adaptateurs" }
+coeur = { path = "coeur" }
+coeur-adaptateurs = { path = "coeur-adaptateurs" }
+actix-web = "4"
+actix-files = "0.6"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls-ring-webpki", "postgres", "chrono", "macros", "migrate"] }
+# Liaison chiffrée avec la base (S0.3) : rustls et ring ; autorités publiques
+# embarquées (webpki-roots), ou celle de DF_DB_CA.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+# Story 3.5 : pliage des accents de la recherche (NFKD), dans `adaptateurs` seulement, hors du cœur ;
+# déjà dans l'arbre (transitive), figée à la version du verrou (plan de vulnérabilités, § 1 bis).
+unicode-normalization = "=0.1.25"
+
+# Fuseau P14 (S0.15, ADR-016 point 3) : vérification du nom de zone, et plus tard la date
+# calendaire d'une émission, avec la base IANA EMBARQUÉE (aucune lecture de celle du système).
+# Hors du cœur : crate `adaptateurs` seulement.
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+# La base embarquée par jiff, lue pour sa version (inscrite dans l'instantané d'une émission, S0.19).
+jiff-tzdb = "0.1"
+# Copie structurée des données (story 1.5, ADR-018) : l'archive ZIP, compression deflate par
+# flate2 (déjà dans l'arbre) ; dans `adaptateurs` seulement, hors du cœur. Reprise par l'export
+# comptable (7.5, ADR-020) et les documents conservés (8.2).
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+# Logo de l'entreprise (story S4) : décodage, réduction et ré-encodage, sans métadonnées ; version
+# et options de Carnet (`image` 0.25, PNG, JPEG, WebP seulement).
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+# Contrat généré (S0.6, ADR-007) : annotations des routes et des DTO ; versions de Carnet.
+utoipa = { version = "5.5", features = ["actix_extras"] }
+jsonschema = { version = "0.60", default-features = false }
+# Identité (S0.8, ADR-005) : Argon2id, SHA-256 des jetons, aléa du système ; versions de Carnet.
+argon2 = "0.5"
+sha2 = "0.10"
+rand = "0.9"
+# File des courriels (S0.10, ADR-010) : envoi SMTP par lettre, rustls ; version du verrou de Carnet.
+lettre = { version = "0.11", default-features = false, features = ["smtp-transport", "tokio1", "tokio1-rustls-tls", "builder"] }
+# Rendu des documents (story 5.1, ADR-012, décision T13 du 2026-11-20) : le générateur typst de
+# Carnet (`../rmm`, ADR-018 de Carnet), lignes reprises de son `Cargo.toml` au commit `0599224c`
+# (pièce listée dans AVIS-TIERS.md), mêmes versions ; polices embarquées, aucune police système,
+# aucun accès réseau ni au système de fichiers depuis un gabarit. Ses avis de dépendances sont des
+# exceptions d'audit à échéance (`harness/plancher/exceptions-audit.toml`).
+typst = "0.15"
+typst-pdf = "0.15"
+typst-as-lib = { version = "0.17", default-features = false, features = ["typst-kit-fonts", "typst-kit-embed-fonts"] }
+# Lecture du texte d'un PDF rendu, dans les tests seulement (jamais dans le programme livré).
+lopdf = { version = "0.47", default-features = false }

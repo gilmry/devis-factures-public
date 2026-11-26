@@ -1,0 +1,14 @@
+---
+// Mot de passe oublié (story 1.3) : demander un lien. Page publique.
+// Repris de Carnet (frontend/src/pages/mot-de-passe.astro, commit 0599224c, licence MIT,
+// AVIS-TIERS.md), scindé : cette page porte la demande du lien, `mot-de-passe.astro` le choix du
+// nouveau mot de passe ; textes au catalogue.
+import Gabarit from '../layouts/Gabarit.astro';
+import MotDePasseOublie from '../composants/MotDePasseOublie.svelte';
+import { motDePasseOublie } from '../textes/identite';
+---
+<Gabarit titre={motDePasseOublie.titre} publique>
+  <h1>{motDePasseOublie.titre}</h1>
+  <MotDePasseOublie client:load />
+  <p><a class="lien-secondaire" href="/app/connexion/">{motDePasseOublie.retour}</a></p>
+</Gabarit>

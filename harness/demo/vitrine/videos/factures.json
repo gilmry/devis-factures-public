@@ -1,0 +1,34 @@
+{
+  "slug": "factures",
+  "title": "Mes factures (FC-6) : préparer une facture sans devis, l'échéance au lieu de la validité (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné mon entreprise décrite, mon pays et mon régime choisis, un client"
+    },
+    {
+      "t": 3,
+      "texte": "Quand j'ouvre « Mes factures »"
+    },
+    {
+      "t": 4,
+      "texte": "Alors la liste m'invite à préparer ma première facture"
+    },
+    {
+      "t": 5,
+      "texte": "Quand je prépare une facture : mon client, une ligne à 1500, une échéance passée"
+    },
+    {
+      "t": 7,
+      "texte": "Alors l'écran m'avertit que l'échéance est passée, sans refuser"
+    },
+    {
+      "t": 8,
+      "texte": "Quand j'enregistre le brouillon"
+    },
+    {
+      "t": 9,
+      "texte": "Alors le brouillon de facture est en ligne, sans référence ; ses montants, indicatifs, sont ceux du service"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+/* Fiches et listes de données (stories 3.1 à 3.3), téléphone d'abord, dans l'esprit du socle :
+   lignes tactiles d'au moins 44 px, textes longs repliés sans défilement horizontal, textes saisis
+   sur plusieurs lignes gardés tels quels. */
+.liste-fiches { list-style: none; margin: 1rem 0; padding: 0; border-top: 1px solid var(--bordure); }
+.liste-fiches li { border-bottom: 1px solid var(--bordure); }
+.ligne-fiche {
+  display: flex; flex-direction: column; justify-content: center; min-height: var(--tactile);
+  padding: 0.5rem 0.25rem; color: var(--texte); text-decoration: none; overflow-wrap: anywhere;
+}
+.nom-fiche { font-weight: 600; overflow-wrap: anywhere; }
+.ecran h2.nom-fiche { font-size: 1.125rem; margin: 0 0 0.75rem; }
+.detail-fiche { color: var(--attenue); font-size: 0.9375rem; }
+.fiche { margin: 0 0 1rem; }
+.fiche dt { color: var(--attenue); font-size: 0.9375rem; }
+.fiche dd { margin: 0 0 0.75rem; overflow-wrap: anywhere; }
+.texte-saisi { white-space: pre-line; }
+.formulaire textarea {
+  width: 100%; padding: 0.5rem 0.75rem; font: inherit; border: 1px solid var(--attenue);
+  border-radius: 0.5rem; background: var(--fond); color: var(--texte); resize: vertical;
+}
+.choix { border: 0; margin: 0.5rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.choix legend { font-weight: 600; padding: 0; margin-bottom: 0.25rem; }
+.formulaire .choix label { font-weight: 400; display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--tactile); }
+.formulaire .choix input { width: auto; min-height: 0; }
+/* Story 3.5 : le champ de recherche, sous le bouton d'ajout. */
+.libelle-recherche { display: block; font-weight: 600; margin-top: 0.5rem; }
+input.recherche {
+  min-height: var(--tactile); width: 100%; margin: 0.25rem 0 0.5rem; padding: 0 0.75rem; font: inherit;
+  border: 1px solid var(--attenue); border-radius: 0.5rem; background: var(--fond); color: var(--texte);
+}
+.fiche-en-ligne { margin: 0.5rem 0; }
+.fiche-en-ligne dt { font-size: 0.875rem; }
+.fiche-en-ligne dd { margin: 0 0 0.25rem; font-weight: 600; overflow-wrap: anywhere; }
+/* Story S1 : les deux versions, l'une sous l'autre à 360 px ; les lignes qui diffèrent marquées. */
+.deux-versions { margin: 0.5rem 0; padding: 0.75rem; border-radius: 0.5rem; background: #fff4e5; color: var(--texte); }
+.deux-versions .versions { display: flex; flex-direction: column; gap: 0.5rem; }
+.deux-versions .version { padding: 0.5rem; border: 1px solid var(--bordure); border-radius: 0.5rem; background: var(--fond); }
+.deux-versions h2.titre-version { font-size: 1rem; margin: 0 0 0.25rem; }
+.deux-versions dl { margin: 0; }
+.deux-versions dt { color: var(--attenue); font-size: 0.875rem; }
+.deux-versions dd { margin: 0 0 0.375rem; overflow-wrap: anywhere; }
+.deux-versions dd.differe { font-weight: 600; background: #ffe0b2; border-radius: 0.25rem; padding: 0 0.25rem; }
+.gestes-versions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.gestes-versions button { margin-top: 0; }

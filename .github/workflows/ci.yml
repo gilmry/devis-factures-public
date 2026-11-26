@@ -1,0 +1,60 @@
+name: CI — gates (S0.14)
+# Les mêmes commandes que sur le poste (harness/*.sh, AGENTS.md). Les minutes de la forge sont
+# payantes : sur une branche autre que main, le plancher et `verify` (secrets, inventaires,
+# dépendances, licences, injections SQL, contrôles structurels ; clippy sauté : rien ne compile,
+# quelques minutes) ; sur main, la
+# suite complète (bash harness/ci.sh) et le dossier de preuves. Le poste joue la suite complète avant chaque poussée (.githooks/pre-push).
+#
+# Repris de Carnet (.github/workflows/ci.yml, commit 0599224c, licence MIT, AVIS-TIERS.md), réduit :
+# ni jobs aux noms du contrat de Sluis, ni service PostgreSQL, ni outils installés sur le runner
+# (tout passe par Docker, comme sur le poste), ni analyse planifiée ; gardés : actions figées par
+# empreinte (versions de Carnet), permissions en lecture seule, dossier de preuves par commit.
+# Aucun secret n'est lu : aucun gate n'en a besoin.
+
+on:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+# Une seule passe par branche : une poussée plus récente annule la précédente (minutes).
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plancher:
+    name: plancher et verify (branches)
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          fetch-depth: 0          # le passage des secrets lit tout l'historique
+          persist-credentials: false
+      - run: bash harness/plancher.sh
+        env:
+          DF_PLANCHER_CLIPPY: "0"   # clippy compile : il tourne sur main (ci.sh) et sur le poste
+      - run: bash harness/verify.sh
+
+  complete:
+    name: suite complète (main)
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: bash harness/ci.sh
+      - name: Dossier de preuves
+        run: bash harness/preuves.sh preuves
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: preuves-${{ github.sha }}
+          path: preuves/
+          if-no-files-found: error
+          retention-days: 90

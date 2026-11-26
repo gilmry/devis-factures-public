@@ -1,0 +1,58 @@
+{
+  "slug": "pays-et-regime",
+  "title": "Mon pays et mon régime (FC-6, FC-1) : choisis parmi les profils livrés, sous leurs noms ; rien d'autre à saisir (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné un compte neuf, connecté"
+    },
+    {
+      "t": 3,
+      "texte": "Alors le guide de l'accueil propose aussi « choisir mon pays et mon régime »"
+    },
+    {
+      "t": 4,
+      "texte": "Quand je le choisis, sans avoir encore décrit mon entreprise"
+    },
+    {
+      "t": 5,
+      "texte": "Alors l'écran me dit d'enregistrer d'abord l'identité de mon entreprise"
+    },
+    {
+      "t": 6,
+      "texte": "Quand j'enregistre le nom de mon entreprise, puis choisis mon pays et mon régime"
+    },
+    {
+      "t": 7,
+      "texte": "Alors seuls les profils livrés me sont proposés"
+    },
+    {
+      "t": 8,
+      "texte": "Quand je choisis mon pays"
+    },
+    {
+      "t": 9,
+      "texte": "Alors seuls les régimes de ce pays sont proposés, sous leurs noms d'affichage, puis ses déclarations"
+    },
+    {
+      "t": 10,
+      "texte": "Quand je choisis mon régime, je fais mes déclarations et j'enregistre"
+    },
+    {
+      "t": 11,
+      "texte": "Quand j'enregistre"
+    },
+    {
+      "t": 14,
+      "texte": "Alors mon choix est enregistré, et relu tel quel"
+    },
+    {
+      "t": 16,
+      "texte": "Quand je reviens à l'accueil"
+    },
+    {
+      "t": 17,
+      "texte": "Alors le guide ne propose plus de choisir mon pays ni de décrire mon entreprise"
+    }
+  ]
+}

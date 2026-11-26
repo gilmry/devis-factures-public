@@ -1,0 +1,10 @@
+{
+  "name": "devis-factures-plancher",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Outils npm du gate plancher (S0.2) : inventaire CycloneDX des dépendances npm du produit.",
+  "dependencies": {
+    "@cyclonedx/cyclonedx-npm": "7.0.1"
+  }
+}

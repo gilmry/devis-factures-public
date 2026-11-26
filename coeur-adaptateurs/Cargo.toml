@@ -1,0 +1,14 @@
+# Adaptateurs du cœur homologable (ADR-016, point 6 bis) : profils embarqués, rendu de la
+# facture, émission certifiée. Vide au départ (S0.4). Ne dépend de rien du dépôt hors du cœur
+# (contrôle D1 de `verify`) ; ses bibliothèques externes entrent, une à une, avec la story qui en
+# a besoin, vérifiées en licence et en maintenance.
+[package]
+name = "coeur-adaptateurs"
+# Version propre au cœur homologable (S0.17) : elle ne suit pas celle de l'espace de travail ;
+# elle monte avec une entrée de coeur/JOURNAL.md, et chaque version est une homologation.
+version = "0.6.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+coeur.workspace = true

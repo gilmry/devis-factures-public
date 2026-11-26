@@ -1,0 +1,12 @@
+# Cœur de facturation homologable (ADR-016, point 6 bis) : domaine et application du cœur.
+# Briques communes depuis S0.11 ; versionné à part (S0.17). Bibliothèque standard SEULE : aucune
+# dépendance, ni externe, ni du dépôt (contrôle D1 de `verify`).
+[package]
+name = "coeur"
+# Version propre au cœur homologable (S0.17) : elle ne suit pas celle de l'espace de travail ;
+# elle monte avec une entrée de coeur/JOURNAL.md, et chaque version est une homologation.
+version = "0.6.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]

@@ -1,0 +1,78 @@
+{
+  "slug": "paiements",
+  "title": "Noter les paiements reçus d'une facture (FR-055, FR-056, FR-062) : moyen du profil, état de paiement, contre-passation, trop-perçu, sommes en jeu (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné une facture émise à « Awa Essai »"
+    },
+    {
+      "t": 3,
+      "texte": "Quand j'ouvre la facture et je note un paiement reçu"
+    },
+    {
+      "t": 6,
+      "texte": "Alors la page propose la date du jour et les moyens que nomme la règle de mon pays"
+    },
+    {
+      "t": 7,
+      "texte": "Quand je saisis une somme trop fine, puis une somme juste, avec un moyen et une note"
+    },
+    {
+      "t": 9,
+      "texte": "Alors le refus est dit, puis le paiement s'ajoute aux paiements de la facture, qui ne change pas"
+    },
+    {
+      "t": 10,
+      "texte": "Alors la facture est « payée en partie », avec le reste dû que le service calcule"
+    },
+    {
+      "t": 11,
+      "texte": "Quand je contre-passe ce paiement erroné, après confirmation"
+    },
+    {
+      "t": 12,
+      "texte": "Alors rien n'est effacé : une contre-passation de somme opposée le cite, la somme reçue redescend"
+    },
+    {
+      "t": 13,
+      "texte": "Quand j'arrive sur l'accueil"
+    },
+    {
+      "t": 15,
+      "texte": "Alors la facture non payée est parmi ce qui attend une action, avec son reste dû"
+    },
+    {
+      "t": 16,
+      "texte": "Quand j'ouvre les sommes en jeu"
+    },
+    {
+      "t": 17,
+      "texte": "Alors le reste à encaisser est le net à payer attendu, calculé par le service ; aucun devis en attente"
+    },
+    {
+      "t": 18,
+      "texte": "Quand je note un paiement qui dépasse le net à payer attendu"
+    },
+    {
+      "t": 20,
+      "texte": "Alors il est accepté, avec un avertissement de trop-perçu ; la facture est « payée »"
+    },
+    {
+      "t": 21,
+      "texte": "Alors au suivi, la facture est « payée » ; plus rien n'est à encaisser"
+    },
+    {
+      "t": 22,
+      "texte": "Alors un autre compte ne lit ni ne note les paiements de ma facture (introuvable)"
+    },
+    {
+      "t": 25,
+      "texte": "Quand je note, sur une autre facture, un paiement par chacun des moyens de mon pays"
+    },
+    {
+      "t": 28,
+      "texte": "Alors les droits nés sont montrés à part, calculés par le service ; la facture et son attendu ne changent pas"
+    }
+  ]
+}

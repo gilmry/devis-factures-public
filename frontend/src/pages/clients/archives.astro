@@ -1,0 +1,13 @@
+---
+// Clients archivés (story 3.7) : `/app/clients/archives/`, la liste des clients retirés alors qu'un
+// document les citait ; la recherche s'y applique, une ligne ouvre la fiche (en lecture seule, à
+// rétablir). Page protégée. Neuve.
+import Gabarit from '../../layouts/Gabarit.astro';
+import ListeClients from '../../composants/ListeClients.svelte';
+import { archives } from '../../textes/clients';
+import '../../styles/fiches.css';
+---
+<Gabarit titre={archives.titre} protegee>
+  <h1>{archives.titre}</h1>
+  <ListeClients client:load archives />
+</Gabarit>

@@ -1,0 +1,12 @@
+---
+// Story 6.6 — noter un paiement reçu : `/app/factures/paiement/?id=…`. Page protégée. Neuve.
+import Gabarit from '../../layouts/Gabarit.astro';
+import NouveauPaiement from '../../composants/NouveauPaiement.svelte';
+import { nouveauPaiement } from '../../textes/factures';
+import '../../styles/fiches.css';
+import '../../styles/devis.css';
+---
+<Gabarit titre={nouveauPaiement.titre} protegee>
+  <h1>{nouveauPaiement.titre}</h1>
+  <NouveauPaiement client:load />
+</Gabarit>

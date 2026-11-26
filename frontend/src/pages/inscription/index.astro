@@ -1,0 +1,13 @@
+---
+// Créer un compte (story 1.1) : l'adresse seule, puis un lien reçu par courriel (décision O3).
+import Gabarit from '../../layouts/Gabarit.astro';
+import Inscription from '../../composants/Inscription.svelte';
+import { inscription } from '../../textes/identite';
+---
+<Gabarit titre={inscription.titre} publique>
+  <h1>{inscription.titre}</h1>
+  <p>{inscription.intro}</p>
+  <Inscription client:load />
+  <p class="note">{inscription.perte}</p>
+  <p><a class="lien-secondaire" href="/app/connexion/">{inscription.dejaUnCompte}</a></p>
+</Gabarit>

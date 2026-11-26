@@ -1,0 +1,11 @@
+---
+// Message parti (story 1.1) : la même phrase, que l'adresse ait un compte ou non.
+import Gabarit from '../../layouts/Gabarit.astro';
+import { envoye } from '../../textes/identite';
+---
+<Gabarit titre={envoye.titre} publique>
+  <h1>{envoye.titre}</h1>
+  <p id="message-parti">{envoye.message}</p>
+  <p>{envoye.suite}</p>
+  <p><a class="lien-secondaire" href="/app/inscription/">{envoye.recommencer}</a></p>
+</Gabarit>

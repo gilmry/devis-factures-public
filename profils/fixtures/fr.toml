@@ -1,0 +1,557 @@
+# Fixture France (ADR-016, point 11) : second profil, chargé par les SEULS tests ; il prouve que le
+# socle coulisse et n'est pas livré. Toutes les valeurs viennent du 06 § 15, dont les extraits
+# « doivent être relus avant d'être gravés dans un produit ». Même forme que le profil du Niger
+# (point 5) : chaque valeur nomme dans `etat_adr` ses fragments de la table de correspondance.
+
+[profil]
+code = "FR"
+nom = "France (fixture)"
+revision = 4
+
+# ------------------------------------------------------------------ P1
+
+[[valeurs]]
+parametre = "P1"
+cle = "monnaie"
+valeur = { code = "EUR", numerique = 978, decimales = 2 }
+origine = "source"
+source = "06 § 15"
+confiance = "etabli"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["établi"]
+
+[[valeurs]]
+parametre = "P1"
+cle = "affichage"
+valeur = { texte = "affichage par le code de la monnaie" }
+origine = "source"
+source = "06 § 15"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+reserve = "affichage par le code de la monnaie"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné"]
+
+# ------------------------------------------------------------------ P2 : tout au défaut du socle
+
+[[valeurs]]
+parametre = "P2"
+cle = "niveau"
+valeur = { texte = "règle légale d'arrondi : niveau" }
+origine = "source"
+source = "06 § 15"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné : défaut du socle pour chaque élément"]
+
+[[valeurs]]
+parametre = "P2"
+cle = "niveau"
+valeur = { niveau = "ligne" }
+origine = "defaut_du_socle"
+decide_par = "ADR-016, point 4"
+etat_adr = ["non renseigné : défaut du socle pour chaque élément"]
+
+[[valeurs]]
+parametre = "P2"
+cle = "unite"
+valeur = { texte = "règle légale d'arrondi : unité" }
+origine = "source"
+source = "06 § 15"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné : défaut du socle pour chaque élément"]
+
+[[valeurs]]
+parametre = "P2"
+cle = "unite"
+valeur = { unite = "unite_mineure" }
+origine = "defaut_du_socle"
+decide_par = "ADR-016, point 4"
+etat_adr = ["non renseigné : défaut du socle pour chaque élément"]
+
+[[valeurs]]
+parametre = "P2"
+cle = "base_taxe"
+valeur = { texte = "règle légale d'arrondi : base de la taxe" }
+origine = "source"
+source = "06 § 15"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné : défaut du socle pour chaque élément"]
+
+[[valeurs]]
+parametre = "P2"
+cle = "base_taxe"
+valeur = { base = "total_du_traitement" }
+origine = "defaut_du_socle"
+decide_par = "ADR-016, point 4"
+etat_adr = ["non renseigné : défaut du socle pour chaque élément"]
+
+[[valeurs]]
+parametre = "P2"
+cle = "mode"
+valeur = { texte = "règle légale d'arrondi : mode" }
+origine = "source"
+source = "06 § 15"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné : défaut du socle pour chaque élément"]
+
+[[valeurs]]
+parametre = "P2"
+cle = "mode"
+valeur = { mode = "au_plus_proche_demie_loin_de_zero" }
+origine = "defaut_du_socle"
+decide_par = "ADR-016, point 4"
+etat_adr = ["non renseigné : défaut du socle pour chaque élément"]
+
+# ------------------------------------------------------------------ P3
+
+[[valeurs]]
+parametre = "P3"
+cle = "regime"
+id = "franchise"
+valeur = { nom = "Franchise en base", facture_taxe = false }
+origine = "source"
+source = "06 § 15"
+confiance = "recoupe"
+nature_source = "referentiel"
+reserve = "l'état de la ligne (mention : recoupé) vaut pour le régime"
+constatee_au = "2026-11-18"
+etat_adr = ["mention : recoupé"]
+
+[[valeurs]]
+parametre = "P3"
+cle = "regime"
+id = "hors_franchise"
+valeur = { nom = "Hors franchise", facture_taxe = true }
+origine = "source"
+source = "06 § 15"
+confiance = "recoupe"
+nature_source = "referentiel"
+reserve = "l'état de la ligne (mention : recoupé) vaut pour le régime"
+constatee_au = "2026-11-18"
+etat_adr = ["mention : recoupé"]
+
+[[valeurs]]
+parametre = "P3"
+cle = "mention_sans_taxe"
+id = "franchise"
+valeur = { mention = "TVA non applicable, art. 293 B du CGI" }
+origine = "source"
+source = "06 § 15"
+confiance = "recoupe"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+en_vigueur_au = "2026-12-31"
+etat_adr = ["mention : recoupé", "les numéros d'articles changent au 01/01/2027"]
+
+[[valeurs]]
+parametre = "P3"
+cle = "mention_sans_taxe"
+id = "franchise"
+valeur = { texte = "mention de franchise après la recodification" }
+origine = "source"
+source = "06 § 15"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+reserve = "les numéros d'articles changent au 01/01/2027"
+en_vigueur_du = "2027-01-01"
+etat_adr = ["les numéros d'articles changent au 01/01/2027"]
+
+[[valeurs]]
+parametre = "P3"
+cle = "interdiction"
+valeur = { liste = [] }
+origine = "choix"
+decide_par = "ADR-016, point 11"
+reserve = "non instruit"
+etat_adr = ["liste vide"]
+
+# ------------------------------------------------------------------ P4
+
+[[valeurs]]
+parametre = "P4"
+cle = "traitement"
+id = "normal"
+valeur = { libelle = "Taux normal", taux = "20", facture_taxe = true }
+origine = "source"
+source = "06 § 15"
+confiance = "recoupe"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+propose = "oui"
+etat_adr = ["recoupé"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "traitement"
+id = "intermediaire"
+valeur = { libelle = "Taux intermédiaire", taux = "10", facture_taxe = true }
+origine = "source"
+source = "06 § 15"
+confiance = "recoupe"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+propose = "oui"
+etat_adr = ["recoupé"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "traitement"
+id = "reduit"
+valeur = { libelle = "Taux réduit", taux = "5.5", facture_taxe = true }
+origine = "source"
+source = "06 § 15"
+confiance = "recoupe"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+propose = "oui"
+etat_adr = ["recoupé"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "traitement"
+id = "particulier"
+valeur = { libelle = "Taux particulier", taux = "2.1", facture_taxe = true }
+origine = "source"
+source = "06 § 15"
+confiance = "recoupe"
+nature_source = "referentiel"
+reserve = "taux de Corse et d'outre-mer non repris"
+constatee_au = "2026-11-18"
+propose = "oui"
+etat_adr = ["recoupé"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "code_dispositif"
+valeur = { liste = [] }
+origine = "choix"
+decide_par = "ADR-016, point 11"
+reserve = "non instruit"
+etat_adr = ["aucun"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "exigibilite"
+valeur = { texte = "biens à la livraison, services à l'encaissement ou option pour les débits" }
+origine = "source"
+source = "06 § 15"
+confiance = "recoupe"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["recoupé"]
+
+[[valeurs]]
+parametre = "P4"
+cle = "mention_exigibilite"
+valeur = { mention = "Option pour le paiement de la taxe d'après les débits" }
+origine = "source"
+source = "06 § 15"
+confiance = "etabli"
+nature_source = "extrait"
+reserve = "extrait du 06 § 15, à relire avant d'être gravé dans un produit"
+en_vigueur_du = "2026-09-01"
+etat_adr = ["établi (extrait)", "depuis le 01/09/2026"]
+
+# ------------------------------------------------------------------ P5, P6
+
+[[valeurs]]
+parametre = "P5"
+cle = "identifiant"
+id = "numero_identification"
+valeur = { nom = "Numéro d'identification" }
+origine = "source"
+source = "06 § 15"
+confiance = "etabli"
+nature_source = "extrait"
+reserve = "extrait du 06 § 15, à relire avant d'être gravé dans un produit"
+constatee_au = "2026-11-18"
+etat_adr = ["établi (extrait)"]
+
+[[valeurs]]
+parametre = "P5"
+cle = "identifiant"
+id = "numero_tva"
+valeur = { nom = "Numéro de TVA" }
+origine = "source"
+source = "06 § 15"
+confiance = "etabli"
+nature_source = "extrait"
+reserve = "extrait du 06 § 15, à relire avant d'être gravé dans un produit"
+constatee_au = "2026-11-18"
+etat_adr = ["établi (extrait)"]
+
+[[valeurs]]
+parametre = "P6"
+cle = "identifiant"
+id = "numero_identification"
+valeur = { nom = "Numéro d'identification" }
+origine = "source"
+source = "06 § 15"
+confiance = "etabli"
+nature_source = "extrait"
+reserve = "extrait du 06 § 15, à relire avant d'être gravé dans un produit"
+constatee_au = "2026-11-18"
+etat_adr = ["établi (extrait)"]
+
+[[valeurs]]
+parametre = "P6"
+cle = "identifiant"
+id = "numero_tva"
+valeur = { nom = "Numéro de TVA" }
+origine = "source"
+source = "06 § 15"
+confiance = "etabli"
+nature_source = "extrait"
+reserve = "extrait du 06 § 15, à relire avant d'être gravé dans un produit"
+constatee_au = "2026-11-18"
+etat_adr = ["établi (extrait)"]
+
+[[valeurs]]
+parametre = "P6"
+cle = "identifiant"
+id = "siren"
+valeur = { nom = "Numéro SIREN du client" }
+origine = "source"
+source = "06 § 15"
+confiance = "etabli"
+nature_source = "extrait"
+reserve = "extrait du 06 § 15, à relire avant d'être gravé dans un produit ; 2027 pour les petites entreprises"
+en_vigueur_du = "2026-09-01"
+etat_adr = ["établi (extrait)", "depuis le 01/09/2026"]
+
+[[valeurs]]
+parametre = "P5"
+cle = "format_identifiant"
+valeur = { texte = "formats des identifiants" }
+origine = "source"
+source = "06 § 15"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["formats : non renseigné"]
+
+[[valeurs]]
+parametre = "P5"
+cle = "declaration"
+valeur = { liste = [] }
+origine = "choix"
+decide_par = "ADR-016, point 11"
+reserve = "non instruit"
+etat_adr = ["aucune"]
+
+[[valeurs]]
+parametre = "P6"
+cle = "qualite"
+valeur = { liste = [] }
+origine = "choix"
+decide_par = "ADR-016, point 11"
+reserve = "non instruit"
+etat_adr = ["aucune"]
+
+# ------------------------------------------------------------------ P7
+
+[[valeurs]]
+parametre = "P7"
+cle = "types_offerts"
+valeur = { types = ["devis", "facture", "avoir"] }
+origine = "choix"
+decide_par = "ADR-016, point 11"
+reserve = "non instruit ; facture d'acompte non offerte"
+etat_adr = ["non offerte"]
+
+[[valeurs]]
+parametre = "P7"
+cle = "mentions"
+id = "fiscales_et_commerciales"
+valeur = { texte = "mentions fiscales (dont total hors taxe et taxe par taux) et commerciales (date de règlement, escompte, taux des pénalités, indemnité forfaitaire)" }
+origine = "source"
+source = "06 § 15"
+confiance = "etabli"
+nature_source = "extrait"
+reserve = "extrait du 06 § 15, à relire avant d'être gravé dans un produit"
+constatee_au = "2026-11-18"
+etat_adr = ["établi (extrait)"]
+
+# ------------------------------------------------------------------ P8
+
+[[valeurs]]
+parametre = "P8"
+cle = "numero_unique"
+valeur = { suite = "chronologique_et_continue", series_distinctes_permises = true, attribue_par = "service" }
+origine = "source"
+source = "06 § 15"
+confiance = "etabli"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["établi"]
+
+# ------------------------------------------------------------------ P9 : liste vide
+
+[[valeurs]]
+parametre = "P9"
+cle = "prelevement"
+valeur = { liste = [] }
+origine = "choix"
+decide_par = "ADR-016, point 11"
+reserve = "non instruit"
+etat_adr = ["liste vide"]
+
+# ------------------------------------------------------------------ P10
+
+[[valeurs]]
+parametre = "P10"
+cle = "delais_et_penalites"
+valeur = { delai_defaut_jours = 30, plafond = "60 jours après l'émission ou 45 jours fin de mois", penalites = "au moins trois fois le taux d'intérêt légal", indemnite_forfaitaire = "40 euros" }
+origine = "source"
+source = "06 § 15"
+confiance = "etabli"
+nature_source = "extrait"
+reserve = "extrait du 06 § 15, à relire avant d'être gravé dans un produit"
+constatee_au = "2026-11-18"
+etat_adr = ["établi (extrait)"]
+
+[[valeurs]]
+parametre = "P10"
+cle = "interet_legal"
+valeur = { texte = "valeur du taux d'intérêt légal" }
+origine = "source"
+source = "06 § 15"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["non renseigné"]
+
+[[valeurs]]
+parametre = "P10"
+cle = "moyens_de_paiement"
+valeur = { liste = [{ cle = "virement", libelle = "Virement" }, { cle = "cheque", libelle = "Chèque" }, { cle = "carte", libelle = "Carte bancaire" }, { cle = "especes", libelle = "Espèces" }] }
+origine = "produit"
+decide_par = "défaut de produit (fixture d'essai, story 6.6)"
+reserve = "à valider (R1)"
+etat_adr = ["—"]
+
+# ------------------------------------------------------------------ P11
+
+[[valeurs]]
+parametre = "P11"
+cle = "conservation"
+valeur = { duree_ans = 10, texte = "couvre six ans au fiscal et dix au comptable" }
+origine = "source"
+source = "06 § 15"
+confiance = "etabli"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["durée : établi"]
+
+[[valeurs]]
+parametre = "P11"
+cle = "portee_du_lieu"
+valeur = { texte = "lieu de conservation" }
+origine = "source"
+source = "06 § 15"
+confiance = "non_renseigne"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["lieu : non renseigné"]
+
+# ------------------------------------------------------------------ P12
+
+[[valeurs]]
+parametre = "P12"
+cle = "mode"
+valeur = { mode = "plateforme_agreee" }
+origine = "source"
+source = "06 § 15"
+confiance = "etabli"
+nature_source = "extrait"
+reserve = "extrait du 06 § 15, à relire avant d'être gravé dans un produit"
+constatee_au = "2026-11-18"
+etat_adr = ["établi (extrait)"]
+
+[[valeurs]]
+parametre = "P12"
+cle = "obligation"
+id = "grandes_et_intermediaires"
+valeur = { categorie = "grandes entreprises et tailles intermédiaires" }
+origine = "source"
+source = "06 § 15"
+confiance = "etabli"
+nature_source = "extrait"
+reserve = "extrait du 06 § 15, à relire avant d'être gravé dans un produit"
+en_vigueur_du = "2026-09-01"
+etat_adr = ["établi (extrait)", "depuis le 01/09/2026"]
+
+[[valeurs]]
+parametre = "P12"
+cle = "obligation"
+id = "petites_moyennes_micro"
+valeur = { categorie = "petites, moyennes et microentreprises" }
+origine = "source"
+source = "06 § 15"
+confiance = "etabli"
+nature_source = "extrait"
+reserve = "extrait du 06 § 15, à relire avant d'être gravé dans un produit"
+en_vigueur_du = "2027-09-01"
+etat_adr = ["établi (extrait)", "depuis le 01/09/2026"]
+
+[[valeurs]]
+parametre = "P12"
+cle = "etat_raccordement"
+valeur = { etat = "requis_non_raccorde", texte = "à sa date" }
+origine = "produit"
+decide_par = "ADR-016, point 6"
+etat_adr = ["—"]
+
+[[valeurs]]
+parametre = "P12"
+cle = "avertissement_emission"
+valeur = { texte = "Ce document n'est pas transmis par une plateforme agréée : il ne vaut pas facture électronique." }
+origine = "produit"
+decide_par = "ADR-016, point 6 (fixture d'essai, story 6.10)"
+reserve = "à valider (R1)"
+etat_adr = ["—"]
+
+# ------------------------------------------------------------------ P13
+
+[[valeurs]]
+parametre = "P13"
+cle = "avoir"
+valeur = { texte = "facture rectificative adressée au client" }
+origine = "source"
+source = "06 § 15"
+confiance = "etabli"
+nature_source = "referentiel"
+constatee_au = "2026-11-18"
+etat_adr = ["rectificative : établi"]
+
+[[valeurs]]
+parametre = "P13"
+cle = "pieces"
+valeur = { motif = "aucun", plafond = "aucun", pieces = "aucune", registre = "aucun" }
+origine = "choix"
+decide_par = "ADR-016, point 11"
+reserve = "non instruit"
+etat_adr = ["le reste : non instruit (aucun)"]
+
+# ------------------------------------------------------------------ P14
+
+[[valeurs]]
+parametre = "P14"
+cle = "fuseau"
+valeur = { nom = "Europe/Paris", texte = "avec heure d'été" }
+origine = "source"
+source = "tzdata 2026e"
+confiance = "etabli"
+nature_source = "norme"
+reserve = "donnée géographique, pas une valeur réglementaire"
+constatee_au = "2026-11-18"
+etat_adr = ["établi (norme)"]

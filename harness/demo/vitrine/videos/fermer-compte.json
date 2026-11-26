@@ -1,0 +1,46 @@
+{
+  "slug": "fermer-compte",
+  "title": "Fermer mon compte : ce qui est effacé, ce qui est gardé, et plus rien ne l'ouvre (FR-009) (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné mon entreprise décrite, un client, une facture émise dont mon client a le lien, un brouillon de facture ; un autre compte, avec un client"
+    },
+    {
+      "t": 5,
+      "texte": "Quand j'ouvre « Mon compte » et demande à fermer mon compte"
+    },
+    {
+      "t": 7,
+      "texte": "Alors le service dit ce qui sera effacé, que ma facture émise sera gardée et combien de temps, et me renvoie à la copie de mes données ; rien n'est encore fermé"
+    },
+    {
+      "t": 8,
+      "texte": "Quand je confirme sans mot de passe, puis avec un mot de passe faux"
+    },
+    {
+      "t": 9,
+      "texte": "Alors le service refuse, le dit, vide le champ, et mon compte est intact"
+    },
+    {
+      "t": 11,
+      "texte": "Quand je donne mon mot de passe et confirme la fermeture"
+    },
+    {
+      "t": 12,
+      "texte": "Alors je suis rendu à la connexion, qui dit que le compte est fermé et ce qui est gardé ; ma session ne vaut plus"
+    },
+    {
+      "t": 13,
+      "texte": "Alors mon adresse et mon mot de passe n'ouvrent plus rien, « mot de passe oublié » non plus : les mêmes réponses que pour une adresse inconnue"
+    },
+    {
+      "t": 17,
+      "texte": "Alors le lien remis à mon client répond comme un lien inconnu"
+    },
+    {
+      "t": 21,
+      "texte": "Alors l'autre compte n'a rien perdu"
+    }
+  ]
+}

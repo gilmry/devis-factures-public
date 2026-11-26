@@ -1,0 +1,26 @@
+{
+  "slug": "identifiants-client",
+  "title": "Identifiants et qualités d'un client (FC-6) : ceux que la règle de mon pays prévoit pour lui ; ses qualités déclarées, jamais déduites (360 px)",
+  "narration": [
+    {
+      "t": 0,
+      "texte": "Étant donné mon pays choisi, et une fiche client"
+    },
+    {
+      "t": 3,
+      "texte": "Quand j'ouvre la fiche en modification"
+    },
+    {
+      "t": 4,
+      "texte": "Alors les types d'identifiants du profil pour ce client me sont proposés, et ses qualités"
+    },
+    {
+      "t": 5,
+      "texte": "Quand je saisis un identifiant, je déclare ses qualités et j'enregistre"
+    },
+    {
+      "t": 7,
+      "texte": "Alors ils sont gardés, et relus tels quels"
+    }
+  ]
+}
