@@ -154,3 +154,6 @@ liste, sans valeur réelle, et `AGENTS.md` le rôle de chaque variable.
 
 MIT (`LICENSE`). Les pièces reprises du kit Foyer et de Carnet sont listées dans `AVIS-TIERS.md`.
 Signaler une faille : `SECURITY.md`.
+
+
+> **Projet gelé le 2026-12-16.** Les GitHub Actions, Dependabot et ses alertes de sécurité sont désactivés pendant le jalon zéro ; rien n'est supprimé ni archivé. Reprise : sur décision du mainteneur en gate review, en rallumant Actions et Dependabot avant toute reprise du développement.
